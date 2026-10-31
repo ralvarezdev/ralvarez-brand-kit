@@ -1,0 +1,8 @@
+version = 1
+tools = ["claude-code"]
+pinned = ["rsk-guide", "docs-architect", "repo-tooling-architect"]
+
+[skills]
+  docs-architect = "*"
+  repo-tooling-architect = "*"
+  rsk-guide = "*"
