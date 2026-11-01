@@ -1,9 +1,10 @@
 # ralvarez brand kit
 
-Eight orgs x three accent themes. Every file is generated from the same geometry as `ralvarez-go`
+Nine orgs x three accent themes. Every file is generated from the same geometry as `ralvarez-go`
 (stroke 5.2, corner radius 2.6, round joins, butt terminals).
 
 Orgs: ralvarez-go (reference), ralvarez-ai, ralvarez-ts, ralvarez-studio, ralvarez-apis, ralvarez-infra, ralvarez-apps,
+ralvarez-edu (teaching material; open book, a paper page beside an accent page),
 ralvarez-dev (personal site, ralvarez.dev; mark C "r dot", the recommended proposal)
 Themes: rose (default, #FF7A9A), sky (#9CBBFF), sky-lighter (#C4D6FF)
 

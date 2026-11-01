@@ -1,7 +1,7 @@
 # ralvarez-brand-kit — agent guide
 
 Generated brand assets (avatars, favicons, lockups, symbols) for the ralvarez GitHub orgs and
-the personal site ralvarez.dev. Eight orgs x three accent themes, all drawn from the same
+the personal site ralvarez.dev. Nine orgs x three accent themes, all drawn from the same
 geometry as `ralvarez-go`. See `README.md` for the asset catalogue and colour tokens. Out of
 scope: application code, site implementation.
 
