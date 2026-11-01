@@ -23,6 +23,12 @@ scope: application code, site implementation.
 - Lockup wordmarks are outlined (IBM Plex Sans 600 + 400); no font dependency in SVGs.
 - ralvarez-dev lockups read "ralvarez.dev"; its nodash variants read "ralvarezdev".
 
+## Documentation
+
+- Structure and conventions: `docs/README.md`
+- Pending work: `docs/backlog/brand-kit.md`; loose ideas go to `docs/backlog/inbox.md`
+- New docs start from `docs/templates/` and carry frontmatter
+
 ## Boundaries
 
 - Always: keep SVG and PNG variants in sync; use the colour tokens from `README.md`.
