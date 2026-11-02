@@ -26,7 +26,7 @@ scope: application code, site implementation.
 ## Documentation
 
 - Structure and conventions: `docs/README.md`
-- Pending work: `docs/backlog/brand-kit.md`; loose ideas go to `docs/backlog/inbox.md`
+- Pending work: `docs/backlog/` (one file per item in `pending/`, `active/`, `done/`; the project note is `docs/backlog/project.md`); loose ideas are items too
 - New docs start from `docs/templates/` and carry frontmatter
 
 ## Boundaries

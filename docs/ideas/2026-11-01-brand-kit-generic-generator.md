@@ -2,7 +2,7 @@
 status: draft
 project: brand-kit
 date: 2026-11-01
-related: [backlog/brand-kit.md]
+related: [backlog/project.md]
 ---
 
 # Generic org asset generator
