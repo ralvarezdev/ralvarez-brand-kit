@@ -4,3 +4,4 @@
 [tools]
 # Task runner (go-task). Pinned so `task` resolves to go-task, not Taskwarrior.
 task = "3.54.0"
+"go:go.ralva.dev/ralvabacklog/cmd/rbg" = "0.2.0"
