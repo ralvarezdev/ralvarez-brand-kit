@@ -4,6 +4,8 @@ Format after [Keep a Changelog](https://keepachangelog.com/), newest first. Reco
 history (10 commits, 2026-10-31 to 2026-11-02). No tag has been cut.
 
 ## [Unreleased]
+### Added
+- The ralvarez-kts org brand assets (K monogram, shared Kotlin libraries).
 
 ## 2026-11-02
 ### Added
