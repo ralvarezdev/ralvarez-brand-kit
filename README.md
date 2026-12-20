@@ -3,7 +3,7 @@
 Nine orgs x three accent themes. Every file is generated from the same geometry as `ralvarez-go`
 (stroke 5.2, corner radius 2.6, round joins, butt terminals).
 
-Orgs: ralvarez-go (reference), ralvarez-ai, ralvarez-ts, ralvarez-kts (shared Kotlin libraries; K monogram),
+Orgs: ralvarez-go (reference), ralvarez-ai, ralvarez-ts, ralvarez-kt (shared Kotlin libraries; K monogram),
 ralvarez-studio, ralvarez-apis, ralvarez-infra, ralvarez-apps,
 ralvarez-edu (teaching material; open book, a paper page beside an accent page),
 ralvarez-dev (personal site, ralvarez.dev; mark C "r dot", the recommended proposal)
