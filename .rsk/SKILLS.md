@@ -241,3 +241,18 @@ Manage per-item Markdown backlogs in git (`docs/backlog/`), local stdio MCP, and
 
 Invoke the full skill when: creating/triaging/checking `docs/backlog` items with `rbg`, configuring `rbg mcp`, or running `rbg push`.
 Full guide: invoke the ralvabacklog skill.
+
+## ralvarez-design-system v0.1.0
+
+Routes ralva UI work to the right style, palette, theme and source of truth; the catalogue hub is `~/Dev/active/projects/ralvarezdev/ralvarez-brand-kit`.
+### Always-on rules
+- Name surface (site/web/android), style layer and palette before styling; look them up in `ralvarez-brand-kit/catalog/styles.json` and `docs/guides/styles-and-themes.md`.
+- Implementation stays in the packages: `@ralvarez-ts/tokens` + `@ralvarez-ts/ui` for web/site, `dev.ralva:compose` for Android; brand kit is catalogue and org logos only.
+- Styles: default, `soft`, `sharp` in the package; `hybrid` local to ralvafi (proposed upstream); `landing`/`roles` are layers; Android uses Touch/Compose, not `data-style`.
+- Palettes: package neutral, Ink & Paper (ralvafi), Magnesio (ralvagym), Mono ink (ralvapass), Sharp ink (ralvasend/identity/ralvadocket), Stategrid (ralvabacklog), Teal & Sand (ralvaskills); `ralvarez.dev` has its own 10 themes and 6 font pairings.
+- Never copy a palette between site and web; keep only app roles local. Document any override with its upstream item.
+- Brand-kit accents (rose/sky/sky-lighter) are for generated org assets only, not app UI.
+- Changing a style/palette/theme updates the package or app, the brand-kit guide and `catalog/styles.json`, plus the brand-kit changelog.
+- Generic UI craft is in ralvaskills (`ui-ux-architect`, `landing-page-designer`, `storybook-architect`); estate facts are here.
+Invoke the full skill when: styling a ralva site, web console or Android screen; choosing a palette/theme; changing a token; adding a brand mark; updating the style/theme catalogue.
+Full guide: invoke the ralvarez-design-system skill.
