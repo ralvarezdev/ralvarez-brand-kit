@@ -2,8 +2,10 @@
 
 Generated brand assets (avatars, favicons, lockups, symbols) for the ralvarez GitHub orgs and
 the personal site ralvarez.dev. Nine orgs x three accent themes, all drawn from the same
-geometry as `ralvarez-go`. See `README.md` for the asset catalogue and colour tokens. Out of
-scope: application code, site implementation.
+geometry as `ralvarez-go`. See `README.md` for the asset catalogue and colour tokens. This repo is
+also the catalogue (not the implementation) for estate styles, palettes and themes; see
+`docs/guides/styles-and-themes.md` and `catalog/styles.json`. Out of scope: application code, site
+implementation.
 
 ## Commands
 
@@ -15,6 +17,7 @@ scope: application code, site implementation.
 
 - `ralvarez-<org>/<theme>/<group>/`: assets for one org; themes `rose`, `sky`, `sky-lighter`; groups `avatar`, `favicon`, `lockup`, `symbol`.
 - `ralvarez-dev-proposals/`: candidate marks A–F for ralvarez.dev (C "r dot" is the recommended one).
+- `catalog/styles.json`: registry of surfaces, styles, palettes, themes and apps; prose map in `docs/guides/styles-and-themes.md`.
 - `.rsk/`, `.claude/skills/`: rsk-managed skills (rsk-guide, docs-architect, repo-tooling-architect).
 
 ## Conventions
@@ -31,6 +34,6 @@ scope: application code, site implementation.
 
 ## Boundaries
 
-- Always: keep SVG and PNG variants in sync; use the colour tokens from `README.md`.
+- Always: keep SVG and PNG variants in sync; use the colour tokens from `README.md`; keep `catalog/styles.json` and `docs/guides/styles-and-themes.md` in sync with any style/palette change.
 - Ask first: changing geometry, palette or theme accents; adding an org.
-- Never: install rsk skills without asking.
+- Never: install rsk skills without asking; put app implementation or app-specific CSS in this repo.

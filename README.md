@@ -35,6 +35,16 @@ Layout: `<org>/<theme>/<group>/<file>`
 - symbol-mono-paper single color #F4F6F8, glyph knocked out of the tile (transparent)
 - SVG plus 1024 PNG
 
+## Styles and themes hub
+
+This repository is also the catalogue for the estate's styles, palettes and themes; the code
+lives in `@ralvarez-ts/tokens`, `@ralvarez-ts/ui`, `dev.ralva:compose` and each app.
+
+- Guide and canonical names: `docs/guides/styles-and-themes.md`
+- Machine-readable registry: `catalog/styles.json`
+- Inventory review: `docs/reviews/2026-12-29-style-and-theme-inventory.md`
+- Boundary decision: `docs/adr/0001-style-and-theme-hub.md`
+
 ## ralvarez-dev-proposals/
 Six candidate marks for ralvarez.dev as loose 1024 symbols, per theme:
 A explorer tree, B prompt, C r dot (recommended), D workspace panes, E slash dot, F r node.

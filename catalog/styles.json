@@ -1,0 +1,332 @@
+{
+  "version": 1,
+  "updated": "2026-12-29",
+  "base": "~/Dev/active",
+  "surfaces": [
+    {
+      "id": "site",
+      "label": "Landing site",
+      "implementation": "@ralvarez-ts/ui-landing + @ralvarez-ts/tokens",
+      "entry": "site/"
+    },
+    {
+      "id": "web",
+      "label": "Web app / console",
+      "implementation": "@ralvarez-ts/ui-* + @ralvarez-ts/tokens",
+      "entry": "web/"
+    },
+    {
+      "id": "android",
+      "label": "Android app",
+      "implementation": "dev.ralva:compose (Jetpack Compose, Material 3)",
+      "entry": "android/"
+    }
+  ],
+  "styles": [
+    {
+      "id": "default",
+      "layer": null,
+      "selector": ":root",
+      "summary": "Neutral teal, 6px card radius, dense 11-12px labels, dark first",
+      "source": "libraries/ralvarez-ts/tokens/src/tokens.css",
+      "status": "shipped"
+    },
+    {
+      "id": "soft",
+      "layer": "data-style=\"soft\"",
+      "selector": ":root[data-style=\"soft\"]",
+      "summary": "Rounder 8/10/16 radii, pill chips, sans figures, 15px body, labels >= 12px",
+      "source": "libraries/ralvarez-ts/tokens/src/soft.css",
+      "status": "shipped"
+    },
+    {
+      "id": "sharp",
+      "layer": "data-style=\"sharp\"",
+      "selector": ":root[data-style=\"sharp\"]",
+      "summary": "Square, flat, hairline; ink primary and focus ring; 15px body",
+      "source": "libraries/ralvarez-ts/tokens/src/sharp.css",
+      "status": "shipped"
+    },
+    {
+      "id": "hybrid",
+      "layer": "data-style=\"hybrid\"",
+      "selector": ":root[data-style=\"hybrid\"]",
+      "summary": "Soft Paper Console: 4/6/8 radii + 20px sheet, 36/30 controls, 44px coarse targets, ink focus, paper palette",
+      "source": "projects/ralvarez-apps/ralvafi/web/src/styles/hybrid.css",
+      "status": "app-local; proposed for package (tokens#94nxvq)"
+    },
+    {
+      "id": "landing",
+      "layer": "@ralvarez-ts/tokens/landing.css",
+      "selector": ":root",
+      "summary": "Landing layout, spacing, specular and motion layer; layered after a style, not a data-style value",
+      "source": "libraries/ralvarez-ts/tokens/src/landing.css",
+      "status": "shipped"
+    },
+    {
+      "id": "roles",
+      "layer": "@ralvarez-ts/tokens/roles.css",
+      "selector": ":root",
+      "summary": "Semantic aliases read by components",
+      "source": "libraries/ralvarez-ts/tokens/src/roles.css",
+      "status": "shipped"
+    },
+    {
+      "id": "touch",
+      "layer": "dev.ralva:compose",
+      "selector": "RalvaComposeTheme",
+      "summary": "Compose Touch* components, typography/dimens/motion, reduced motion and large-font helpers",
+      "source": "libraries/ralvarez-kt/compose",
+      "status": "shipped for Android"
+    },
+    {
+      "id": "calm",
+      "layer": "historical",
+      "selector": null,
+      "summary": "Console baseline renamed and folded away; not shipped as a layer",
+      "source": "projects/ralvarez-apps/ralvapass/docs/designs/2026-11-03-clean-style-for-the-console.md",
+      "status": "historical"
+    },
+    {
+      "id": "today",
+      "layer": "historical",
+      "selector": null,
+      "summary": "calm + ui-admin console layer + console tokens; mockup baseline",
+      "source": "projects/ralvarez-apps/ralvapass/docs/designs/2026-11-03-clean-style-for-the-console.md",
+      "status": "historical"
+    },
+    {
+      "id": "clean",
+      "layer": "historical",
+      "selector": null,
+      "summary": "Square proposal that became sharp",
+      "source": "projects/ralvarez-apps/ralvapass/docs/designs/2026-11-03-clean-style-for-the-console.md",
+      "status": "historical"
+    }
+  ],
+  "palettes": [
+    {
+      "id": "package-neutral",
+      "name": "Package neutral",
+      "summary": "Cyan/teal accent on a neutral ladder",
+      "dark": { "bg": "#0b0c0d", "accent": "#0090ab", "accent-text": "#27b5d0" },
+      "light": { "bg": "#f1f2f3", "accent": "#007085" },
+      "source": "libraries/ralvarez-ts/tokens/src/tokens.css",
+      "status": "shipped"
+    },
+    {
+      "id": "ink-and-paper",
+      "name": "Ink & Paper",
+      "summary": "Warm paper, ink action, teal data, money green/red/amber",
+      "dark": { "bg": "#131311", "text": "#efebe0", "brand-mark": "#3cc4de" },
+      "light": { "bg": "#f3efe6", "text": "#16150f", "brand-mark": "#00758c" },
+      "source": "projects/ralvarez-apps/ralvafi/web/src/styles/finance-tokens.css",
+      "status": "app-local; paper palette promotion in tokens#94nxvq"
+    },
+    {
+      "id": "magnesio",
+      "name": "Magnesio",
+      "summary": "Olive/near-black with acid-lime accent; muscle-group hues",
+      "dark": { "bg": "#0d0f0b", "accent-text": "#c5f03a" },
+      "light": { "bg": "#f6f7f0", "accent-text": "#507200" },
+      "source": "projects/ralvarez-apps/ralvagym/site/src/styles/tokens.css",
+      "status": "app"
+    },
+    {
+      "id": "mono-ink",
+      "name": "Mono ink",
+      "summary": "Monochrome ink on paper, colour only for status",
+      "source": "projects/ralvarez-apps/ralvapass/site/src/styles/tokens.css",
+      "status": "app"
+    },
+    {
+      "id": "sharp-ink",
+      "name": "Sharp ink",
+      "summary": "Zinc surfaces, ink primary, colour only for status",
+      "dark": { "bg": "#09090b", "text": "#fafafa" },
+      "light": { "bg": "#fafafa", "text": "#09090b" },
+      "source": "projects/ralvarez-apps/ralvasend/web/src/theme/tokens/palette.css",
+      "status": "app"
+    },
+    {
+      "id": "stategrid",
+      "name": "Stategrid",
+      "summary": "Deep pine ink with emerald signal; warm paper light",
+      "dark": { "bg": "#080d0b", "accent": "#34d399" },
+      "light": { "bg": "#f7f5ef", "accent": "#047857" },
+      "source": "projects/ralvarez-apps/ralvabacklog/site/src/styles/tokens.css",
+      "status": "app"
+    },
+    {
+      "id": "teal-and-sand",
+      "name": "Teal & Sand",
+      "summary": "Warm sand paper, deep teal, coral --human accent",
+      "dark": { "bg": "#0d1514", "accent-text": "#4fd1c0" },
+      "light": { "bg": "#f6f1e7", "accent-text": "#0b6e6a", "human": "#a83e16" },
+      "source": "projects/ralvarez-ai/ralvaskills/site/src/styles/tokens.css",
+      "status": "app"
+    },
+    {
+      "id": "cobalto",
+      "name": "Cobalto",
+      "summary": "Superseded by Magnesio",
+      "source": "projects/ralvarez-apps/ralvagym/docs/adr/0002-cobalto-palette-for-the-app-and-the-landing.md",
+      "status": "superseded"
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "summary": "Superseded by Teal & Sand",
+      "source": "projects/ralvarez-ai/ralvaskills/site/src/styles/tokens.css",
+      "status": "superseded"
+    }
+  ],
+  "themes": {
+    "web": {
+      "attribute": "data-theme",
+      "values": ["dark", "light"],
+      "default": "dark (package); apps without the attribute rely on their own fallback",
+      "source": "libraries/ralvarez-ts/tokens/src/tokens.css"
+    },
+    "ralvarez-dev": {
+      "attribute": "data-theme",
+      "editor": ["tokyo-night", "catppuccin-mocha", "nord", "dracula", "gruvbox-dark", "monochrome", "everforest-dark"],
+      "cinematic": ["blade-runner", "synthwave", "cyberpunk-2077"],
+      "default": "monochrome",
+      "font_attribute": "data-font",
+      "fonts": ["dm", "ibm", "inter", "mono", "outfit", "space"],
+      "source": "projects/ralvarezdev/ralvarez.dev/src/lib/themes.ts"
+    }
+  },
+  "brandAccents": {
+    "rose": "#FF7A9A",
+    "sky": "#9CBBFF",
+    "sky-lighter": "#C4D6FF",
+    "scope": "generated org assets in this repo only; not used by app tokens"
+  },
+  "apps": [
+    {
+      "id": "ralvabacklog",
+      "repo": "projects/ralvarez-apps/ralvabacklog",
+      "surfaces": ["site"],
+      "styles": ["sharp", "landing"],
+      "palette": "stategrid",
+      "themeDefault": "dark",
+      "package": "@ralvarez-ts/tokens",
+      "notes": "site lang=en; shares landing token scaffold with identity"
+    },
+    {
+      "id": "ralvarez.dev",
+      "repo": "projects/ralvarezdev/ralvarez.dev",
+      "surfaces": ["site"],
+      "styles": ["own"],
+      "palette": "own",
+      "themeDefault": "monochrome",
+      "package": null,
+      "notes": "own 13-role token contract, 10 themes, 6 font pairings"
+    },
+    {
+      "id": "ralvaledger",
+      "repo": "projects/ralvarez-apps/ralvaledger",
+      "surfaces": [],
+      "styles": [],
+      "palette": null,
+      "package": null,
+      "notes": "service only; brand/ has favicon and mark"
+    },
+    {
+      "id": "ralvacommerce",
+      "repo": "projects/ralvarez-apps/ralvacommerce",
+      "surfaces": [],
+      "styles": [],
+      "palette": null,
+      "package": null,
+      "notes": "service only; brand/ has 6 svgs"
+    },
+    {
+      "id": "ralvapass",
+      "repo": "projects/ralvarez-apps/ralvapass",
+      "surfaces": ["site", "web"],
+      "styles": ["sharp", "landing"],
+      "palette": "mono-ink",
+      "themeDefault": "dark",
+      "package": "@ralvarez-ts/tokens",
+      "axes": ["data-density"],
+      "notes": "web uses ui-core, ui-admin, ui-auth, ui-charts, ui-data"
+    },
+    {
+      "id": "ralvasend",
+      "repo": "projects/ralvarez-apps/ralvasend",
+      "surfaces": ["site", "web"],
+      "styles": ["sharp", "landing"],
+      "palette": "sharp-ink",
+      "themeDefault": "unspecified",
+      "package": "@ralvarez-ts/tokens",
+      "axes": ["data-density"],
+      "notes": "palette copied from site into web/src/theme"
+    },
+    {
+      "id": "ralvafi",
+      "repo": "projects/ralvarez-apps/ralvafi",
+      "surfaces": ["site", "web", "android"],
+      "styles": ["hybrid", "landing", "touch"],
+      "palette": "ink-and-paper",
+      "themeDefault": "dark",
+      "package": "@ralvarez-ts/tokens",
+      "axes": ["pointer: coarse"],
+      "notes": "hybrid is app-local; site declares data-style=hybrid without sharp.css; Android uses dev.ralva:compose Ink & Paper"
+    },
+    {
+      "id": "ralvagym",
+      "repo": "projects/ralvarez-apps/ralvagym",
+      "surfaces": ["site", "web", "android"],
+      "styles": ["sharp", "landing", "touch"],
+      "palette": "magnesio",
+      "themeDefault": "dark",
+      "package": "@ralvarez-ts/tokens",
+      "axes": ["pointer: coarse"],
+      "notes": "site restores 4/3/2 radii on sharp; web private token sheet (cya9x0), lang=es; Android bridges Magnesio to dev.ralva:compose"
+    },
+    {
+      "id": "ralvaskills",
+      "repo": "projects/ralvarez-ai/ralvaskills",
+      "surfaces": ["site"],
+      "styles": ["sharp", "landing"],
+      "palette": "teal-and-sand",
+      "themeDefault": "unspecified",
+      "package": "@ralvarez-ts/tokens",
+      "notes": "site restores 4/6 radii on sharp; terminal.css"
+    },
+    {
+      "id": "identity",
+      "repo": "libraries/ralvarez-go/identity",
+      "surfaces": ["site"],
+      "styles": ["sharp", "landing"],
+      "palette": "sharp-ink",
+      "themeDefault": "dark",
+      "package": "@ralvarez-ts/tokens",
+      "notes": "site at go.ralva.dev/identity/v3"
+    },
+    {
+      "id": "ralvadocket",
+      "repo": "projects/ralvarez-apps/ralvadocket",
+      "surfaces": ["site", "web"],
+      "styles": ["sharp", "landing", "roles"],
+      "palette": "sharp-ink",
+      "themeDefault": "unspecified",
+      "package": "@ralvarez-ts/tokens",
+      "notes": "site lang=es; web overrides --color-border-strong to #6a6f75 (3:1 gap); external theme-init.js pre-paint script"
+    }
+  ],
+  "knownDrift": [
+    "hybrid layer is not in @ralvarez-ts/tokens (tokens#94nxvq)",
+    "paper palette is copied, not a tokens layer (tokens#94nxvq)",
+    "sharp dark --color-border-strong #5c6065 fails 3:1 on raised surfaces; ralvadocket overrides locally",
+    "ralvagym web uses a private token sheet instead of package CSS (cya9x0)",
+    "ralvarez.dev does not use @ralvarez-ts/tokens",
+    "landing sites restore radii after sharp (ralvagym 4/3/2, ralvaskills 4/6)",
+    "landing token scaffolds and font files are duplicated across sites",
+    "app brand marks live in app repos; org accents unused by app tokens",
+    "story galleries do not cover hybrid or the app palettes"
+  ]
+}
