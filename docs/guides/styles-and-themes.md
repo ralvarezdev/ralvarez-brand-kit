@@ -94,3 +94,6 @@ Superseded: Cobalto (`ralvagym`, ADR 0002), Ember (`ralvaskills`, replaced by Te
    control borders or non-text pairs.
 6. Every style/theme change ships with a check in the owning repo (tokens or contrast test) and a
    line in this repo's `CHANGELOG.md`.
+7. Run `python3 scripts/check_catalog.py` after any style, palette, theme or app change; it
+   verifies paths, package layers, guide mentions, declared surfaces and every `data-style`
+   literal in the catalogued app repos.

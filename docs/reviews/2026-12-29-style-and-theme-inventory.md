@@ -92,4 +92,5 @@ path it came from. Paths are relative to `~/Dev/active`.
 - Upstream token package: `tokens#94nxvq` (paper palette + hybrid layer), `ui#mfbd0x`
   (promote ralvafi candidates), `ralvagym#cya9x0` (web package CSS), `ralvagym#b2k94p`
   (control-border contrast gate), `ui#yt735d` (move theme-init to ui-core).
-- Backlog: [gallery and drift check](../backlog/pending/8ff85e-add-a-style-and-theme-gallery-and-catalogue-drift-check.md).
+- Catalogue drift check: `scripts/check_catalog.py` (shipped 2026-12-29).
+- Backlog: [gallery](../backlog/pending/34pdfk-add-a-style-and-theme-gallery-for-the-hub.md).

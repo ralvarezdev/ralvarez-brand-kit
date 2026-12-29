@@ -5,6 +5,8 @@ history (10 commits, 2026-10-31 to 2026-11-02). No tag has been cut.
 
 ## [Unreleased]
 ### Added
+- `scripts/check_catalog.py`: stdlib drift check for the style/theme catalogue against the token
+  package, the guide and the catalogued app repos.
 - Style and theme hub: `docs/guides/styles-and-themes.md` (surfaces, styles, palettes, themes,
   app map, rules), `catalog/styles.json` (machine-readable registry), the 2026-12-29 inventory
   review and ADR 0001.
