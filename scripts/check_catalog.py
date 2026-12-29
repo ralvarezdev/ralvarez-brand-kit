@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog/styles.json"
 GUIDE = ROOT / "docs/guides/styles-and-themes.md"
+GALLERY = ROOT / "gallery/index.html"
 
 # Package CSS file stem -> catalogue style id. A new layer file fails until it is
 # added here and to (or deliberately kept out of) the catalogue.
@@ -153,6 +154,25 @@ def main() -> int:
             name = palette.get("name", "")
             if pid and pid not in guide_text and (not name or name not in guide_text):
                 fail(errors, f"palette {pid}", "not mentioned in docs/guides/styles-and-themes.md")
+
+    if not GALLERY.exists():
+        fail(errors, "gallery", "missing gallery/index.html (run scripts/build_gallery.py)")
+    else:
+        gallery_text = GALLERY.read_text(encoding="utf-8")
+        for style in styles:
+            sid = style.get("id", "")
+            if sid and f'data-style-id="{sid}"' not in gallery_text:
+                fail(errors, "gallery", f"style {sid} missing from gallery/index.html")
+        for palette in palettes:
+            pid = palette.get("id", "")
+            if pid and f'data-palette-id="{pid}"' not in gallery_text:
+                fail(errors, "gallery", f"palette {pid} missing from gallery/index.html")
+        dev_theme_ids = list(catalog.get("themes", {}).get("ralvarez-dev", {}).get("editor", [])) + list(
+            catalog.get("themes", {}).get("ralvarez-dev", {}).get("cinematic", [])
+        )
+        for theme_id in dev_theme_ids:
+            if f'data-theme-id="{theme_id}"' not in gallery_text:
+                fail(errors, "gallery", f"ralvarez.dev theme {theme_id} missing from gallery/index.html")
 
     for app in apps:
         aid = app.get("id", "?")

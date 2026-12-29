@@ -136,6 +136,8 @@
       "id": "mono-ink",
       "name": "Mono ink",
       "summary": "Monochrome ink on paper, colour only for status",
+      "dark": { "bg": "#0b0b0b", "text": "#ededed", "accent-solid": "#707070" },
+      "light": { "bg": "#f3f3f3", "text": "#161616", "accent-solid": "#4a4a4a" },
       "source": "projects/ralvarez-apps/ralvapass/site/src/styles/tokens.css",
       "status": "app"
     },

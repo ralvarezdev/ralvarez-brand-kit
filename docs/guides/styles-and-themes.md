@@ -10,7 +10,8 @@ related: [adr/0001-style-and-theme-hub.md, reviews/2026-12-29-style-and-theme-in
 One place to answer: which style, palette and theme does a ralva surface use, where does it live,
 and what is the canonical name? This repository is the catalogue; the code stays in
 `@ralvarez-ts/tokens`, `@ralvarez-ts/ui`, `dev.ralva:compose` and each app. Machine-readable
-mirror: `catalog/styles.json`.
+mirror: `catalog/styles.json`; rendered contact sheet: `gallery/index.html` (regenerate with
+`python3 scripts/build_gallery.py`).
 
 ## Choose a surface first
 

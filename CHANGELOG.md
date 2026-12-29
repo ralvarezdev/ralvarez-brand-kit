@@ -5,6 +5,10 @@ history (10 commits, 2026-10-31 to 2026-11-02). No tag has been cut.
 
 ## [Unreleased]
 ### Added
+- `scripts/build_gallery.py` and generated `gallery/index.html`: static contact sheet for style
+  layers, app palettes, ralvarez.dev themes, brand assets, the app map and known drift.
+- `catalog/styles.json`: mono-ink representative swatches; `scripts/check_catalog.py` now also
+  verifies the gallery covers every catalogued style, palette and ralvarez.dev theme.
 - `scripts/check_catalog.py`: stdlib drift check for the style/theme catalogue against the token
   package, the guide and the catalogued app repos.
 - Style and theme hub: `docs/guides/styles-and-themes.md` (surfaces, styles, palettes, themes,

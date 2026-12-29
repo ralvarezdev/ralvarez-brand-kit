@@ -9,16 +9,17 @@ implementation.
 
 ## Commands
 
-- Build: none (assets are committed artifacts; there is no generator in this repo yet)
+- Build: none (assets are committed artifacts); regenerate the hub gallery with `python3 scripts/build_gallery.py`
 - Test: none
-- Lint: `python3 scripts/check_catalog.py` (catalogue vs tokens package, guides and app repos)
+- Lint: `python3 scripts/check_catalog.py` (catalogue vs tokens package, guides, gallery and app repos)
 
 ## Layout
 
 - `ralvarez-<org>/<theme>/<group>/`: assets for one org; themes `rose`, `sky`, `sky-lighter`; groups `avatar`, `favicon`, `lockup`, `symbol`.
 - `ralvarez-dev-proposals/`: candidate marks A–F for ralvarez.dev (C "r dot" is the recommended one).
 - `catalog/styles.json`: registry of surfaces, styles, palettes, themes and apps; prose map in `docs/guides/styles-and-themes.md`.
-- `scripts/check_catalog.py`: stdlib check that keeps the catalogue, guide and token package in step.
+- `scripts/check_catalog.py`: stdlib check that keeps the catalogue, guide, gallery and token package in step.
+- `scripts/build_gallery.py`, `gallery/index.html`: generated static contact sheet for styles, palettes, themes, brand assets and the app map.
 - `.rsk/`, `.claude/skills/`: rsk-managed skills (rsk-guide, docs-architect, repo-tooling-architect).
 
 ## Conventions

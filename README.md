@@ -42,6 +42,7 @@ lives in `@ralvarez-ts/tokens`, `@ralvarez-ts/ui`, `dev.ralva:compose` and each 
 
 - Guide and canonical names: `docs/guides/styles-and-themes.md`
 - Machine-readable registry: `catalog/styles.json`
+- Static contact sheet: `gallery/index.html` (regenerate with `python3 scripts/build_gallery.py`)
 - Inventory review: `docs/reviews/2026-12-29-style-and-theme-inventory.md`
 - Boundary decision: `docs/adr/0001-style-and-theme-hub.md`
 

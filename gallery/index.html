@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ralvarez styles and themes hub</title>
+<style>
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0b0c0d;
+  color: #d6d8da;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.g-page { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; }
+.g-header { margin-bottom: 32px; }
+.g-header h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.02em; color: #f4f6f8; }
+.g-header p { margin: 4px 0; color: #9aa0a6; }
+.g-topnav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.g-topnav a { color: #27b5d0; text-decoration: none; border: 1px solid #232527; border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+.g-section { margin-top: 40px; }
+.g-section > h2 { font-size: 20px; margin: 0 0 4px; color: #f4f6f8; }
+.g-section > p.g-lede { margin: 0 0 16px; color: #9aa0a6; }
+.g-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.g-panel { background: #111317; border: 1px solid #232527; border-radius: 8px; padding: 16px; }
+.g-panel h3 { margin: 0 0 2px; font-size: 15px; color: #f4f6f8; }
+.g-panel .g-meta { margin: 0 0 12px; font-size: 12px; color: #868a90; word-break: break-word; }
+.g-tag { display: inline-block; border: 1px solid #2c3034; border-radius: 999px; padding: 1px 8px; font-size: 11px; color: #9aa0a6; margin-right: 4px; }
+.g-previews { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.g-preview-label { font-size: 11px; color: #868a90; margin: 0 0 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+.demo {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 12px;
+}
+.g-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.g-between { justify-content: space-between; }
+.g-card { background: var(--color-card); border: 1px solid var(--color-card-border, var(--color-border)); border-radius: var(--radius-card); padding: 12px; margin: 10px 0; }
+.g-title { font-weight: 600; font-size: var(--text-body, 14px); color: var(--color-text); }
+.g-muted { color: var(--color-muted); font-size: var(--text-2xs, 12px); }
+.g-chip { display: inline-flex; align-items: center; height: var(--chip-h, 22px); padding: 0 8px; border-radius: var(--radius-chip); background: var(--color-accent-tint); color: var(--color-accent-text); font-size: 11px; }
+.g-btn { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--color-primary); border-radius: var(--radius-control); background: var(--color-primary); color: var(--color-on-primary); font: inherit; font-size: 12px; }
+.g-btn-ghost { background: transparent; color: var(--color-text); border-color: var(--color-border-strong); }
+.g-btn-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.g-input { height: 32px; padding: 0 8px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-control); background: var(--color-field); color: var(--color-text); font: inherit; font-size: 12px; }
+.g-bar { height: 6px; border-radius: var(--radius-sm); background: var(--color-accent); margin: 10px 0 2px; }
+.g-status { font-size: 11px; }
+.g-ok { color: var(--color-success-text); }
+.g-warn { color: var(--color-warning-text); }
+.g-danger { color: var(--color-danger-text); }
+.g-swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.g-swatch { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #9aa0a6; border: 1px solid #232527; border-radius: 4px; padding: 3px 6px; background: #0b0c0d; }
+.g-swatch i { display: inline-block; width: 16px; height: 16px; border-radius: 3px; border: 1px solid #2c3034; }
+.g-orgs { display: grid; gap: 8px; }
+.g-org { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 10px; border: 1px solid #232527; border-radius: 6px; background: #0e1013; }
+.g-org code { width: 150px; color: #d6d8da; }
+.g-org img { display: block; border-radius: 6px; }
+.g-org small { color: #868a90; }
+table.g-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.g-table th, .g-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #1f2225; vertical-align: top; }
+.g-table th { color: #9aa0a6; font-weight: 600; }
+.g-table td { color: #c7cace; }
+.g-list { margin: 8px 0 0; padding-left: 18px; color: #c7cace; font-size: 13px; }
+.g-list li { margin-bottom: 4px; }
+.g-footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #232527; color: #868a90; font-size: 12px; }
+.g-notes { color: #9aa0a6; font-size: 12px; margin: 0 0 12px; }
+
+/* @ralvarez-ts/tokens — neutral, domain-agnostic design tokens.
+ *
+ * One concern per value: every semantic role gets its own variable even when
+ * two roles share a value today, so roles can be differentiated later without
+ * touching a component. Alias, never collapse.
+ *
+ * App-specific roles (brand marks, finance/money semantics) are NOT here; a
+ * consuming app layers them on top. Consumed two ways:
+ *   - CSS: imported by the app's global stylesheet so these become the `@theme`
+ *     namespaces (bg-*, text-*, border-*, rounded-*).
+ *   - TS: the typed mirror in ./tokens.ts, so charts/JS and CSS cannot drift.
+ */
+
+.demo {
+  /* Reference width for layouts that put a rail beside content; `wide:`. */
+  --breakpoint-wide: 90rem;
+
+  /* Surfaces — a neutral ladder: cards read as surfaces without leaning on
+     borders. */
+  --color-bg: #0b0c0d;
+  --color-surface: #101112; /* chrome: sidebar, top bar */
+  --color-card: #141516;
+  --color-elevated: #1a1b1d; /* hover, sub-rows, fields */
+  --color-border: #232527; /* hairline: dividers, card edges, table rows */
+  --color-card-border: #232527;
+  --color-border-strong: #5c6065; /* >=3:1 control boundary (WCAG 1.4.11) */
+  --color-control-border: var(--color-border-strong);
+  --color-field: var(--color-elevated);
+
+  /* Text — three tiers, all AA on every surface above. */
+  --color-text: #d6d8da;
+  --color-muted: #9a9ea3;
+  --color-faint: #868a90; /* #7d8187 was 4.4:1 on elevated/field; this is 5.0:1 */
+
+  /* Accent — meaning-only (primary action, selected, links, focus).
+     `-text` is the lighter tone used when accent is set as text on dark. */
+  --color-accent: #0090ab;
+  --color-accent-text: #27b5d0;
+  --color-accent-tint: rgba(0, 144, 171, 0.16);
+  /* A fill safe behind white text: #0090ab is 3.8:1 with white, this is 4.8:1.
+     `-on-accent` is the label colour that goes on `-accent-solid`. */
+  --color-accent-solid: #007d94;
+  --color-on-accent: #ffffff;
+  /* Primary action fill. An alias of the accent today, so a style can repaint the primary button without
+     repainting the accent; `-on-primary` is its label colour. */
+  --color-primary: var(--color-accent-solid);
+  --color-on-primary: var(--color-on-accent);
+
+  /* Status — self-contained semantic roles (apps map their domain onto them).
+     The fills are for surfaces and swatches; `-text` tones are the AA-safe
+     colours for status text, chips and error copy on the dark surfaces. */
+  --color-danger: #f04b42;
+  --color-success: #1f9e5c;
+  --color-warning: #b8860f;
+  --color-danger-text: #ff8a83;
+  --color-success-text: #4cc789;
+  --color-warning-text: #e0b04a;
+
+  --color-overlay: rgba(0, 0, 0, 0.7);
+
+  /* Heatmap ramp — single-hue sequential for magnitude. */
+  --heat-0: #17191b;
+  --heat-1: #0d3b46;
+  --heat-2: #00596b;
+  --heat-3: #0090ab;
+  --heat-4: #6fdcf0;
+
+  /* Typography — monospace is the only family. */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-values: var(--font-mono);
+  --text-3xs: 0.6875rem; /* 11px — caps labels */
+  --text-2xs: 0.6875rem; /* 11px — secondary */
+  --text-body: 0.75rem; /* 12px */
+  --text-caps: 0.6875rem; /* 11px — alias of 3xs, named for the role */
+  --text-kpi: 1.125rem; /* 18px — KPI value */
+  --text-title: 1.25rem; /* 20px — page and section titles */
+  --text-hero: 2.375rem; /* 38px — a screen's lead figure */
+  --tracking-label: 0.02em;
+  --tracking-caps: 0.06em; /* caps labels: 0.12em read as decoration at 9px */
+
+  /* Radius: card 6 / control 4 / chip 3. --radius-lg tracks the card. */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-card: 6px;
+  --radius-control: 4px;
+  --radius-chip: 3px;
+  --radius-badge: 8px;
+  --radius-pill: 999px;
+  --chip-h: 1.0625rem; /* 17px — status chip / tag height */
+  --footer-stats-h: 2.75rem; /* 44px — card footer, four stats */
+  --footer-summary-h: 2.25rem; /* 36px — card footer, summary row */
+  --footer-pager-h: 2rem; /* 32px — card footer, pager */
+
+  /* Layout. */
+  --layout-kpi: 76px;
+  --layout-row1: 300px;
+  --rail: 300px;
+  --rail-sm: 16.25rem; /* 260px — rail under 1280 */
+  --sidebar-w: 12.5rem; /* 200px */
+  --sidebar-rail-w: 3.25rem; /* 52px collapsed */
+  --mobile-nav-h: 3.5rem; /* 56px bottom bar */
+  --gap-card: 10px;
+  --chart-min-h: 26.25rem; /* 420px — chart card floor */
+  --chart-min-h-tall: 30rem; /* 480px */
+  --chart-plot-min: 10rem; /* 160px — chart plot floor */
+  --chart-plot-max: 11.875rem; /* 190px */
+  --chart-axis-h: 1rem; /* 16px — axis labels row */
+  --row-h-expanded: 1.75rem; /* 28px — expanded sub-row */
+  --spark-w: 3.5rem; /* 56px — KPI sparkline */
+  --spark-h: 1.375rem; /* 22px */
+  --ribbon-block: 0.625rem; /* 10px — installment block */
+  --ribbon-gap: 0.125rem; /* 2px */
+  --ribbon-radius: 1px;
+
+  /* Stacking scale. */
+  --z-sticky: 10;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-dropdown: 60;
+  --z-toast: 70;
+
+  /* Motion (100–250ms ease-out). */
+  --duration-fast: 100ms;
+  --duration-base: 150ms;
+  --duration-slow: 250ms;
+  --duration-pulse: 1.5s; /* skeleton pulse */
+  --duration-spin: 700ms; /* spinner rotation */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Native chrome follows color-scheme; accent-color tints form controls.
+   Shadows live as plain custom properties (not @theme): Tailwind inlines a
+   theme shadow's value, so a light override never reached `shadow-card`. */
+.demo {
+  color-scheme: dark;
+  accent-color: var(--color-accent);
+
+  /* The focus ring colour, separate from the accent so a style can make it ink. */
+  --color-focus: var(--color-accent);
+  /* Label case for nav group / palette group / status-popover headings. The base look is uppercase. */
+  --label-transform: uppercase;
+  /* Segmented control: the recessed track and the thumb under the selected option. */
+  --seg-track: var(--color-surface);
+  --seg-thumb: var(--color-accent-tint);
+
+  --shadow-glow: 0 0 20px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  --shadow-inset-glow: inset 0 0 20px color-mix(in srgb, var(--color-accent) 8%, transparent);
+  --shadow-panel: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Light theme. */
+.demo[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f1f2f3;
+  --color-surface: #e8e9ea;
+  --color-card: #ffffff;
+  --color-elevated: #f6f7f8;
+  --color-field: #ffffff;
+  --color-border: #d9dbdd;
+  --color-card-border: #d9dbdd;
+  --color-border-strong: #7a7e83;
+  --color-text: #1b1d1f;
+  --color-muted: #4f5358;
+  --color-faint: #5d6166;
+  --color-accent: #007085;
+  --color-accent-text: #005566;
+  --color-accent-tint: rgba(0, 112, 133, 0.12);
+  --color-accent-solid: #007085;
+  --color-on-accent: #ffffff;
+  --color-danger: #ae322b;
+  --color-success: #166e40;
+  --color-warning: #7c5a0b;
+  --color-danger-text: #9d2a24;
+  --color-success-text: #135c36;
+  --color-warning-text: #6b4d08;
+  --color-overlay: rgba(27, 29, 31, 0.45);
+
+  --heat-0: #eef1f2;
+  --heat-1: #cfe6ea;
+  --heat-2: #9fd3dc;
+  --heat-3: #4fb6c8;
+  --heat-4: #007085;
+
+  --shadow-glow: 0 0 16px color-mix(in srgb, var(--color-accent) 18%, transparent);
+  --shadow-inset-glow: inset 0 0 20px color-mix(in srgb, var(--color-accent) 6%, transparent);
+  --shadow-panel: 0 4px 16px rgba(27, 29, 31, 0.14);
+  --shadow-card: 0 1px 1px rgba(27, 29, 31, 0.04);
+}
+
+/* @ralvarez-ts/tokens — the "soft" layer: an opt-in look for apps that want rounder surfaces, larger text and
+ * figures in the sans face. It sets the same custom properties tokens.css does and adds none.
+ *
+ * Opt in by importing this file after tokens.css and setting `data-style="soft"` on <html>, next to
+ * `data-theme`. An app that does neither is untouched.
+ *
+ * Kept: --color-border-strong (the control boundary stays >= 3:1), every status tone and the accent fill.
+ * Shadows are plain custom properties here too (Tailwind inlines a theme shadow's value).
+ * The typed mirror is soft.ts; soft.test.ts keeps the two in step.
+ */
+
+.demo[data-style="soft"] {
+  /* Radius: card 16 / control 10 / small 8. Chips become pills. */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-chip: 999px;
+  --chip-h: 1.375rem; /* 22px */
+
+  /* Type: figures in the sans face (tabular digits are the app's to turn on), nothing under 12px. */
+  --font-values: var(--font-sans);
+  --text-3xs: 0.75rem; /* 12px */
+  --text-2xs: 0.75rem; /* 12px */
+  --text-caps: 0.75rem; /* 12px */
+  --text-body: 0.9375rem; /* 15px */
+  --text-kpi: 1.375rem; /* 22px */
+
+  --gap-card: 12px;
+}
+
+.demo[data-style="soft"]:not([data-theme="light"]) {
+  --color-bg: #0c0e11;
+  --color-surface: #12151a;
+  --color-card: #171b21;
+  --color-elevated: #1e232a;
+  --color-field: var(--color-elevated);
+  --color-border: #282c32;
+  --color-card-border: #282c32;
+  --color-text: #eceef1;
+  --color-muted: #a0a7b1;
+  --color-faint: #929aa5;
+  --color-accent-text: #2bbbd6;
+  --color-accent-tint: rgba(43, 187, 214, 0.14);
+  --color-accent-solid: #077a91;
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+.demo[data-style="soft"][data-theme="light"] {
+  --color-bg: #f4f5f7;
+  --color-surface: #eceef1;
+  --color-card: #ffffff;
+  --color-elevated: #f4f5f7;
+  --color-field: #ffffff;
+  --color-border: #e3e6ea;
+  --color-card-border: #e3e6ea;
+  --color-text: #14171a;
+  --color-muted: #3d434b;
+  --color-faint: #646b72; /* light: 4.95:1 on the page, 4.65:1 on the field; muted is 9.2:1, so the two tiers read apart (faint was #5a616b, the same grey as muted) */
+  --color-accent-text: #00677d;
+  --color-accent-tint: rgba(0, 117, 140, 0.1);
+  --color-accent-solid: #00758c;
+
+  --shadow-card: 0 1px 2px rgba(20, 23, 26, 0.05), 0 6px 18px -10px rgba(20, 23, 26, 0.16);
+}
+
+/* @ralvarez-ts/tokens — the "sharp" layer: square, flat, hairline; ink for the primary action and the
+ * focus ring. A replacement for the "soft" style, not a stack: it carries soft's palette and reading
+ * sizes itself, because `data-style` holds one value.
+ *
+ * Opt in by importing this file after tokens.css and setting `data-style="sharp"` on <html>, next to
+ * `data-theme`. An app that does neither is untouched.
+ *
+ * Kept: --color-border-strong (the control boundary stays >= 3:1), every status tone, the money/heat
+ * colours and the motion tokens. It does NOT set --font-values: the app decides (consoles sans,
+ * finance mono).
+ * The typed mirror is sharp.ts; sharp.test.ts keeps the two in step.
+ */
+
+.demo[data-style="sharp"] {
+  /* Radius: every surface and control is square. The ribbon keeps its 1px. */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-card: 0;
+  --radius-control: 0;
+  --radius-chip: 0;
+  --radius-badge: 0;
+  --radius-pill: 0;
+
+  /* No elevation anywhere; overlays stay readable through --color-border-strong. */
+  --shadow-card: none;
+  --shadow-panel: none;
+  --shadow-glow: none;
+  --shadow-inset-glow: none;
+
+  /* Type: the reading sizes carried over from soft, so a console keeps its scale. */
+  --text-3xs: 0.75rem; /* 12px */
+  --text-2xs: 0.75rem; /* 12px */
+  --text-caps: 0.75rem; /* 12px */
+  --text-body: 0.9375rem; /* 15px */
+  --text-kpi: 1.375rem; /* 22px */
+
+  --gap-card: 12px;
+  --chip-h: 1.375rem; /* 22px */
+
+  /* Sentence-case labels (no uppercase mono captions). */
+  --label-transform: none;
+
+  /* The focus ring is ink, not accent. */
+  --color-focus: var(--color-text);
+
+  /* A recessed hairline track with an ink thumb. */
+  --seg-track: transparent;
+  --seg-thumb: var(--color-text);
+}
+
+.demo[data-style="sharp"]:not([data-theme="light"]) {
+  --color-bg: #0c0e11;
+  --color-surface: #12151a;
+  --color-card: #171b21;
+  --color-elevated: #1e232a;
+  --color-field: var(--color-elevated);
+  --color-border: #282c32;
+  --color-card-border: #282c32;
+  --color-text: #eceef1;
+  --color-muted: #a0a7b1;
+  --color-faint: #929aa5;
+  --color-accent-text: #2bbbd6;
+  --color-accent-tint: rgba(43, 187, 214, 0.14);
+  --color-accent-solid: #077a91;
+
+  /* Off-white primary with an ink label: the one high-contrast anchor on a dark surface. */
+  --color-primary: #f1f2f3;
+  --color-on-primary: #111111;
+}
+
+.demo[data-style="sharp"][data-theme="light"] {
+  --color-bg: #f4f5f7;
+  --color-surface: #eceef1;
+  --color-card: #ffffff;
+  --color-elevated: #f4f5f7;
+  --color-field: #ffffff;
+  --color-border: #e3e6ea;
+  --color-card-border: #e3e6ea;
+  --color-text: #14171a;
+  --color-muted: #3d434b;
+  --color-faint: #646b72; /* light: 4.95:1 on the page, 4.65:1 on the field; muted is 9.2:1, so the two tiers read apart (faint was #5a616b, the same grey as muted) */
+  --color-accent-text: #00677d;
+  --color-accent-tint: rgba(0, 117, 140, 0.1);
+  --color-accent-solid: #00758c;
+
+  --color-primary: #14171a;
+  --color-on-primary: #ffffff;
+}
+
+/* Opt-in landing-page layout, spacing, specular, and motion tokens.
+ * Layered after tokens.css + sharp.css (or soft.css). Kept separate from
+ * roles.css so app SPAs keep their tighter spacing and motion steps. */
+.demo {
+  --measure: 1200px;
+  --container: var(--measure);
+  --gutter: clamp(16px, 4vw, 48px);
+
+  --bp-mobile: 640px;
+  --bp-tablet: 900px;
+  --bp-desktop: 1000px;
+  --bp-wide: 1360px;
+
+  --type-caption: var(--text-3xs);
+  --type-small: 14px;
+  --type-body: 16px;
+  --type-lede: clamp(17px, 1.6vw, 20px);
+  --type-display-sm: clamp(34px, 4.4vw, 56px);
+  --type-display: clamp(48px, 8vw, 104px);
+
+  --accent-product: var(--color-accent-text);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 112px;
+
+  --duration-1: 160ms;
+  --duration-2: 320ms;
+  --duration-3: 640ms;
+  --duration-4: 1100ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141 4.4%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017 19.4%,
+    1.067,
+    1.099 24.3%,
+    1.108 26%,
+    1.1,
+    1.079 30.6%,
+    1.017 38.5%,
+    0.994 42.3%,
+    0.98 47.9%,
+    0.997 66.5%,
+    1.001 76.5%,
+    1
+  );
+
+  --specular-color: var(--text-strong);
+}
+
+/* Theme switch uses View Transitions only when motion is allowed. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.demo[data-vt="local"] {
+  view-transition-name: none;
+}
+.demo[data-vt="local"] ::view-transition {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo {
+    --duration-1: 0s;
+    --duration-2: 0s;
+    --duration-3: 0s;
+    --duration-4: 0s;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}
+
+/* Semantic roles. Components read these, never a palette value. Each role
+   names a job and may share a value with another role today, so the next
+   palette move is this file plus the package. */
+.demo {
+  /* Surfaces: page < sunken < raised; hover sits on the raised one. */
+  --surface-page: var(--color-bg);
+  --surface-raised: var(--color-card);
+  --surface-sunken: var(--color-surface);
+  --surface-hover: var(--color-elevated);
+  --surface-field: var(--color-field);
+
+  /* Text */
+  --text-strong: var(--color-text);
+  --text-muted: var(--color-muted);
+  --text-faint: var(--color-faint);
+  --text-accent: var(--color-accent-text);
+
+  /* Borders */
+  --border-subtle: var(--color-border);
+  --border-control: var(--color-border-strong);
+
+  /* Accent marks (current row, active tab, KPI rule) and the inverted action */
+  --mark-accent: var(--color-accent);
+  --action-fill: var(--color-primary);
+  --action-fill-hover: var(--color-muted);
+  --action-label: var(--color-on-primary);
+
+  /* Status. Shape and text carry the meaning too; colour is never alone. */
+  --status-ok: var(--color-success-text);
+  --status-warn: var(--color-warning-text);
+  --status-danger: var(--color-danger-text);
+
+  /* Shape and chrome */
+  --radius-panel: var(--radius-card);
+  --radius-control: var(--radius-sm);
+  --size-body: 14px;
+  --size-small: 12px;
+  --size-label: 12px;
+  --size-meta: 12px;
+  --size-micro: 12px;
+  --size-crumb: 13px;
+  --size-brand: 16px;
+  --size-avatar: 12px;
+  --size-title: 20px;
+  --size-item-title: 20px;
+  --size-kpi: 38px;
+  --bar-height: 52px;
+  --control-height: 38px;
+  --control-height-sm: 30px;
+  --control-h: var(--control-height);
+  --control-h-sm: var(--control-height-sm);
+  --card-title-tracking: 0;
+  --card-title-transform: none;
+  --nav-radius: 0;
+  --nav-active-color: var(--color-text);
+  --nav-active-weight: 600;
+  --nav-active-shadow: none;
+  --preview-dark-bg: var(--color-bg);
+  --preview-dark-bar: var(--color-border-strong);
+  --preview-dark-accent: var(--color-accent);
+  --preview-light-bg: #f4f6f8;
+  --preview-light-bar: #d3d8de;
+  --preview-light-accent: var(--color-accent);
+  --page-title-size: 2rem;
+  --page-title-leading: 1.1;
+  --page-title-tracking: -0.03em;
+  --page-title-weight: 650;
+  --chip-height: 22px;
+  --tag-height: 22px;
+  --mark-size: 24px;
+  --avatar-size: 26px;
+  --mark-width: 3px;
+  --action-bar-width: 2px;
+  --rail-width: 230px;
+  --inspector-width: 440px;
+  --content-width: 1200px;
+
+  /* Spacing: 4 px steps, plus the handful of half steps the density needs. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+
+  /* Motion: the package's steps, plus the theme wipe. */
+  --duration-1: var(--duration-fast);
+  --duration-2: var(--duration-base);
+  --duration-3: var(--duration-slow);
+  --duration-4: 450ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo {
+    --duration-1: 0.01ms;
+    --duration-2: 0.01ms;
+    --duration-3: 0.01ms;
+    --duration-4: 0.01ms;
+  }
+}
+
+/* Coarse pointers get a 44 px control; the 30 px filter row is fine-pointer only. */
+@media (pointer: coarse) {
+  .demo {
+    --control-height: 44px;
+    --control-height-sm: 44px;
+  }
+}
+
+/* The "hybrid" style layer (Soft Paper Console): the soft radius ladder,
+   compact desktop controls, ink focus/selection and panel shadow adopted from
+   the Storybook design-review layer. Opt in with `data-style="hybrid"` on
+   <html>; the app defaults to it, while the Storybook toolbar can still switch
+   between sharp, default and soft for comparison. */
+
+.demo[data-style="hybrid"] {
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --radius-chip: 6px;
+  --radius-badge: 999px;
+  --radius-pill: 999px;
+  --radius-sheet: 20px;
+
+  --control-h: 2.25rem;
+  --control-h-sm: 1.875rem;
+  --card-header-h: 2.75rem;
+  --gap-card: 12px;
+  --chip-h: 1.375rem;
+
+  --label-transform: none;
+  --color-focus: var(--color-text);
+  --seg-track: transparent;
+  --seg-thumb: var(--color-text);
+
+  --shadow-card: none;
+  --shadow-glow: none;
+  --shadow-inset-glow: none;
+
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-micro: 140ms;
+  --duration-panel: 220ms;
+}
+
+.demo[data-style="hybrid"]:not([data-theme="light"]) {
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  --shadow-panel: 0 10px 30px -8px rgba(0, 0, 0, 0.55);
+}
+
+.demo[data-style="hybrid"][data-theme="light"] {
+  --shadow-card: 0 1px 2px rgba(22, 21, 15, 0.045);
+  --shadow-panel: 0 10px 30px -8px rgba(22, 21, 15, 0.16);
+}
+
+@media (pointer: coarse) {
+  .demo[data-style="hybrid"] {
+    --radius-card: 12px;
+    --radius-control: 8px;
+    --radius-chip: 8px;
+    --control-h: 2.75rem;
+    --control-h-sm: 2.75rem;
+  }
+}
+
+/* Keep the Ralvafi warm ink-and-paper palette active under hybrid, matching
+   the paper palette the Storybook design labs render with. The `:not([data-sb-palette="kit"])`
+   guard keeps the Storybook palette toolbar able to switch to Cool Slate. */
+.demo[data-style="hybrid"]:not([data-theme="light"]):not([data-sb-palette="kit"]) {
+  --color-bg: #131311;
+  --color-surface: #1b1b18;
+  --color-card: #1f1f1c;
+  --color-elevated: #282724;
+  --color-field: #1f1f1c;
+  --color-border: #2c2b26;
+  --color-card-border: #2c2b26;
+  --color-border-strong: #77735f;
+  --color-control-border: #77735f;
+
+  --color-text: #efebe0;
+  --color-muted: #a39e90;
+  --color-faint: #979284;
+
+  --color-accent: #efebe0;
+  --color-accent-text: #efebe0;
+  --color-accent-tint: rgba(239, 235, 224, 0.12);
+  --color-accent-solid: #efebe0;
+  --color-on-accent: #131311;
+  --color-primary: #efebe0;
+  --color-on-primary: #131311;
+  --color-focus: #efebe0;
+  --font-values: var(--font-mono);
+}
+
+.demo[data-style="hybrid"][data-theme="light"]:not([data-sb-palette="kit"]) {
+  --color-bg: #f3efe6;
+  --color-surface: #fbf9f4;
+  --color-card: #fbf9f4;
+  --color-elevated: #e8e3d6;
+  --color-field: #fbf9f4;
+  --color-border: #d8d2c2;
+  --color-card-border: #d8d2c2;
+  --color-border-strong: #85806f;
+  --color-control-border: #85806f;
+
+  --color-text: #16150f;
+  --color-muted: #575346;
+  --color-faint: #665f50;
+
+  --color-accent: #16150f;
+  --color-accent-text: #16150f;
+  --color-accent-tint: rgba(22, 21, 15, 0.08);
+  --color-accent-solid: #16150f;
+  --color-on-accent: #f3efe6;
+  --color-primary: #16150f;
+  --color-on-primary: #f3efe6;
+  --color-focus: #16150f;
+  --font-values: var(--font-mono);
+}
+
+/* Hybrid table foundation: sentence-case headers, 13px body rows, breathing
+   padding, quiet sort buttons, and rounded outer framing on Shell B's surface.
+   Unlayered so these rules cleanly override @ralvarez-ts/ui-data's defaults. */
+.demo[data-style="hybrid"] .data-table {
+  font-size: var(--fs-table);
+}
+.demo[data-style="hybrid"] .data-table th {
+  background: color-mix(in srgb, var(--color-text) 2.5%, var(--color-surface));
+  box-shadow: inset 0 -1px 0 var(--color-border);
+  padding: 0.625rem 0.875rem;
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  text-transform: var(--label-transform);
+  letter-spacing: 0;
+  color: var(--color-muted);
+}
+.demo[data-style="hybrid"] .data-table td {
+  padding: 0.625rem 0.875rem;
+  color: var(--color-text);
+  transition: background-color var(--duration-micro) var(--ease-calm);
+}
+.demo[data-style="hybrid"] body[data-density="compact"] .data-table th,
+.demo[data-style="hybrid"] body[data-density="compact"] .data-table td {
+  padding: 0.5rem 0.75rem;
+}
+.demo[data-style="hybrid"] .data-table tr:hover td,
+.demo[data-style="hybrid"] .data-table tr:focus-within td {
+  background: color-mix(in srgb, var(--color-text) 3.5%, transparent);
+}
+.demo[data-style="hybrid"] .data-table tbody tr:last-child td {
+  border-bottom-color: transparent;
+}
+/* Quiet text-only sort header buttons (beats main.css Expand/Collapse toolbar rule
+   when a table sits as :first-child inside Tags or Net by month). */
+.demo[data-style="hybrid"] .finance-table-panel .data-table th button,
+.demo[data-style="hybrid"] .finance-table-panel .data-table th button.touch-coarse-h,
+.demo[data-style="hybrid"] .data-table th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-muted);
+  transition: color var(--duration-micro) var(--ease-calm);
+}
+.demo[data-style="hybrid"] .finance-table-panel .data-table th button:hover,
+.demo[data-style="hybrid"] .finance-table-panel .data-table th button:focus-visible,
+.demo[data-style="hybrid"] .data-table th button:hover,
+.demo[data-style="hybrid"] .data-table th button:focus-visible {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text);
+}
+.demo[data-style="hybrid"] .data-table th[aria-sort="ascending"] button,
+.demo[data-style="hybrid"] .data-table th[aria-sort="descending"] button {
+  color: var(--color-text);
+}
+/* Card-framed desktop table wrapper (nested RawTable inside expanded rows stays flush). */
+@media (min-width: 48rem) {
+  .demo[data-style="hybrid"]
+    .finance-table-panel
+    div:has(> .data-table):not(.bg-card *):not(.frame *):not(.open-panel *) {
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-card);
+    background: var(--color-card);
+    box-shadow: var(--shadow-card);
+    overflow-x: auto;
+  }
+  .demo[data-style="hybrid"] .finance-table-panel div:has(> .data-table) .data-table .data-table {
+    border: 0;
+  }
+  .demo[data-style="hybrid"] .finance-table-panel .bg-card div:has(> .data-table),
+  .demo[data-style="hybrid"] .finance-table-panel .frame div:has(> .data-table),
+  .demo[data-style="hybrid"] .open-panel .finance-table-panel div:has(> .data-table) {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  /* Flush edge-to-edge tables inside ChartCard/.open-panel while keeping toolbars and
+     paging footers padded inside the card's rounded corners — zero double hairline. */
+  .demo[data-style="hybrid"] .open-panel > div:last-child:has(.finance-table-panel) {
+    padding: 0;
+  }
+  .demo[data-style="hybrid"]
+    .open-panel
+    .finance-table-panel
+    > div
+    > div:not(:has(> .data-table)):not(:empty) {
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+  }
+  .demo[data-style="hybrid"]
+    .open-panel
+    .finance-table-panel
+    > div
+    > div:not(:first-child):has(> .data-table) {
+    border-top: 1px solid var(--color-border);
+  }
+  /* Match Tags/Settings <Card> tables cleanly: flush edge-to-edge with single hairline. */
+  .demo[data-style="hybrid"] .bg-card:has(.finance-table-panel),
+  .demo[data-style="hybrid"] .frame:has(.finance-table-panel) {
+    overflow: hidden;
+  }
+  .demo[data-style="hybrid"] .bg-card > div:has(> .finance-table-panel:only-child) {
+    padding: 0;
+  }
+  .demo[data-style="hybrid"]
+    .bg-card
+    > div
+    > .finance-table-panel
+    > div
+    > div:not(:has(> .data-table)):not(:empty) {
+    padding-inline: 1rem;
+    padding-block: 0.5rem;
+  }
+  .demo[data-style="hybrid"]
+    .bg-card
+    > div:not(:has(> .finance-table-panel:only-child))
+    > .finance-table-panel {
+    margin-inline: -1rem;
+  }
+  .demo[data-style="hybrid"] .bg-card > div > .finance-table-panel:last-child:not(:only-child) {
+    margin-bottom: -1rem;
+  }
+  .demo[data-style="hybrid"] .finance-table-panel div:has(> .data-table) .data-table th {
+    background: color-mix(in srgb, var(--color-text) 2.5%, var(--color-card));
+  }
+  .demo[data-style="hybrid"] .bg-card .finance-table-panel .data-table th,
+  .demo[data-style="hybrid"] .frame .finance-table-panel .data-table th,
+  .demo[data-style="hybrid"] .open-panel .finance-table-panel .data-table th {
+    background: color-mix(in srgb, var(--color-text) 2.5%, var(--color-card));
+  }
+}
+/* Unify StatementHeader (mobile Net worth lead) with the hybrid 8px card grammar.
+   When already wrapped inside a card (Summary on all devices and Demo), drop the inner box. */
+.demo[data-style="hybrid"] .statement-header {
+  background: var(--color-card);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 1rem;
+}
+.demo[data-style="hybrid"] .bg-card .statement-header {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+/* Frame standalone phone DataTablePanel lists as a calm rounded card matching MorePage. */
+@media (max-width: 767px) {
+  .demo[data-style="hybrid"] .finance-table-panel ul {
+    overflow: hidden;
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-card);
+    background: var(--color-card);
+    box-shadow: var(--shadow-card);
+  }
+  .demo[data-style="hybrid"] .bg-card .finance-table-panel ul,
+  .demo[data-style="hybrid"] .open-panel .finance-table-panel ul,
+  .demo[data-style="hybrid"] .frame .finance-table-panel ul {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+/* Unified hybrid container grammar: upgrade open-panel sections on desktop
+   to calm 8px card containers so Overview, Cashflow, Sales, Debts and Assets
+   share one visual language. Sharp/default keep open hairline panels. */
+.demo[data-style="hybrid"] .open-panel {
+  background: var(--color-card);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 0;
+}
+.demo[data-style="hybrid"] .open-panel > div {
+  padding-inline: 1rem;
+}
+.demo[data-style="hybrid"] .open-panel > div:first-child {
+  padding-block: 0.75rem;
+}
+.demo[data-style="hybrid"] .open-panel > div:last-child {
+  padding-bottom: 1rem;
+}
+/* Softer chart minimap window under hybrid. */
+.demo[data-style="hybrid"] .chart-minimap-line {
+  stroke: color-mix(in srgb, var(--color-muted) 65%, transparent);
+}
+.demo[data-style="hybrid"] .chart-minimap-window {
+  background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  border-radius: var(--radius-sm);
+}
+/* Calm sales Gross bar outline so Net Profit reads as the lead series. */
+.demo[data-style="hybrid"] .chart-bar-income[stroke-dasharray],
+.demo[data-style="hybrid"] rect[stroke-dasharray] {
+  stroke-opacity: 0.45;
+  fill-opacity: 0.14;
+}
+/* Remove the reserved scrollbar gutter under hybrid so table header bars fill
+   edge-to-edge without an empty strip on the right when no vertical bar exists. */
+.demo[data-style="hybrid"] div:has(> .data-table) {
+  scrollbar-gutter: auto;
+}
+/* Let Grid mode stretch across the full wide pane instead of leaving unused space on the right. */
+.demo[data-style="hybrid"] .data-table.data-table-grid {
+  width: 100%;
+  table-layout: auto;
+}
+/* N2 seamless tint band for expanded/nested rows: aligned softly with zero inner boxes. */
+.demo[data-style="hybrid"] .finance-table-panel .data-table .entry-row td,
+.demo[data-style="hybrid"] .finance-table-panel .data-table tr:has(> td .data-table) > td {
+  background: color-mix(in srgb, var(--color-text) 2.2%, var(--color-card));
+}
+.demo[data-style="hybrid"] .data-table .data-table {
+  font-size: var(--fs-table);
+}
+.demo[data-style="hybrid"] .data-table .data-table th {
+  position: static;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--color-border);
+  color: var(--color-muted);
+  font-weight: 500;
+}
+.demo[data-style="hybrid"] .finance-table-panel .data-table .entry-row-empty td {
+  color: var(--color-muted);
+  font-size: var(--fs-meta);
+}
+/* Quiet muted link matching Overview card actions (used by Paid 90d → on Payments). */
+.demo[data-style="hybrid"] .see-all-link {
+  text-decoration: none;
+}
+/* Keep Expand all / Collapse all toolbar buttons aligned to hybrid 30px control scale. */
+.demo[data-style="hybrid"]
+  .finance-table-panel
+  > div
+  > div:first-child:not(:has(> .data-table))
+  button.touch-coarse-h {
+  min-height: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding-inline: 0.75rem;
+}
+.demo[data-style="hybrid"]
+  .finance-table-panel
+  > div
+  > div:first-child:not(:has(> .data-table))
+  button.touch-coarse-h:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.demo[data-style="hybrid"]
+  .finance-table-panel
+  > div
+  > div:first-child:not(:has(> .data-table))
+  button.touch-coarse-h:last-child {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+/* Visually quiet checkbox-selection header (keeps accessible text for axe/SR).
+   ui-data only forwards className to <td>, so match the header via :has(). */
+.demo[data-style="hybrid"] .data-table:has(td.select-col) th:nth-child(2),
+.demo[data-style="hybrid"] .data-table th.select-col {
+  font-size: 0;
+  line-height: 0;
+  user-select: none;
+  text-align: center;
+  padding-inline: 0.25rem;
+}
+.demo[data-style="hybrid"] .data-table td.select-col {
+  padding-inline: 0.25rem;
+  text-align: center;
+}
+/* Auth split-screen craft: subtle paper dot grid, soft ambient spotlight,
+   elevated sample statement card, muted required asterisks, and sparkline
+   draw-in animation. Respects prefers-reduced-motion. */
+.demo[data-style="hybrid"] .auth-aside__grid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-text) 10%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 100%);
+}
+.demo[data-style="hybrid"] .auth-aside__glow {
+  background: radial-gradient(
+    ellipse 55% 45% at 45% 52%,
+    color-mix(in srgb, var(--chart-1) 12%, transparent),
+    transparent 70%
+  );
+}
+.demo[data-style="hybrid"] .auth-sample-card {
+  box-shadow: var(--shadow-panel);
+  transition:
+    transform var(--duration-panel) var(--ease-calm),
+    border-color var(--duration-panel) var(--ease-calm);
+}
+.demo[data-style="hybrid"] .auth-sample-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-strong);
+}
+/* Tone down required field asterisks inside the calm 2-field login form. */
+.demo[data-style="hybrid"] .auth-card label span[aria-hidden="true"],
+.demo[data-style="hybrid"] .auth-card label .text-danger {
+  color: var(--color-faint);
+}
+@keyframes fi-auth-spark-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes fi-auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.demo[data-style="hybrid"] .auth-spark-line {
+  clip-path: inset(0 100% 0 0);
+  animation: fi-auth-spark-draw 800ms var(--ease-calm) 160ms forwards;
+}
+.demo[data-style="hybrid"] .auth-stagger {
+  animation: fi-auth-rise 420ms var(--ease-calm) backwards;
+}
+.demo[data-style="hybrid"] .auth-sample-card {
+  animation: fi-auth-rise 520ms var(--ease-calm) 90ms backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo[data-style="hybrid"] .auth-spark-line {
+    clip-path: none;
+    animation: none;
+  }
+  .demo[data-style="hybrid"] .auth-stagger,
+  .demo[data-style="hybrid"] .auth-sample-card {
+    animation: none;
+  }
+}
+/* Calm micro-interactions across charts, segmented controls, expandable rows
+   and interactive cards. Respects prefers-reduced-motion. */
+.demo[data-style="hybrid"] [role="radiogroup"] > [role="radio"] {
+  transition:
+    background-color var(--duration-micro) var(--ease-calm),
+    color var(--duration-micro) var(--ease-calm),
+    border-color var(--duration-micro) var(--ease-calm);
+}
+.demo[data-style="hybrid"] button[aria-label="Expand row"] svg,
+.demo[data-style="hybrid"] button[aria-label="Collapse row"] svg {
+  transition: transform var(--duration-micro) var(--ease-calm);
+}
+@keyframes fi-hybrid-bar-rise {
+  from {
+    transform: scaleY(0.08);
+    opacity: 0.55;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+@keyframes fi-hybrid-line-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.demo[data-style="hybrid"] .chart-bar-income,
+.demo[data-style="hybrid"] .chart-bar-expense {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: fi-hybrid-bar-rise 360ms var(--ease-calm) backwards;
+}
+.demo[data-style="hybrid"] .chart-line,
+.demo[data-style="hybrid"] .chart-area {
+  animation: fi-hybrid-line-fade 320ms var(--ease-calm) backwards;
+}
+.demo[data-style="hybrid"] .group > .border-card-border,
+.demo[data-style="hybrid"] button.bg-card {
+  transition:
+    background-color var(--duration-micro) var(--ease-calm),
+    border-color var(--duration-micro) var(--ease-calm),
+    transform var(--duration-micro) var(--ease-calm);
+}
+.demo[data-style="hybrid"] .group:hover > .border-card-border,
+.demo[data-style="hybrid"] button.bg-card:hover {
+  border-color: var(--color-border-strong);
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo[data-style="hybrid"] .chart-bar-income,
+  .demo[data-style="hybrid"] .chart-bar-expense,
+  .demo[data-style="hybrid"] .chart-line,
+  .demo[data-style="hybrid"] .chart-area {
+    animation: none;
+  }
+}
+/* Normalize bare button radius inside PasswordInput toggle seam. */
+.demo[data-style="hybrid"] input[type="password"] + button,
+.demo[data-style="hybrid"] input[type="text"] + button[aria-label*="password" i] {
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+}
+
+/* 2026-12-24 visual audit fixes */
+
+/* Stretch the 6-digit OTP boxes symmetrically to match the Verify button width. */
+.demo[data-style="hybrid"] .auth-otp [role="group"],
+.demo[data-style="hybrid"] .auth-otp > div > div {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+.demo[data-style="hybrid"] .auth-otp > div:has(> input) {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+.demo[data-style="hybrid"] .auth-otp input {
+  width: 100% !important;
+  min-width: 0;
+}
+
+/* Allow Obligations, Share Profile, Sessions, Operations and Schedule tables to
+   size columns to content so short labels and emails do not truncate prematurely. */
+.demo[data-style="hybrid"] .obligations-table .data-table,
+.demo[data-style="hybrid"] .share-table .data-table,
+.demo[data-style="hybrid"] .sessions-table .data-table,
+.demo[data-style="hybrid"] .operations-table .data-table,
+.demo[data-style="hybrid"] .schedule-table .data-table {
+  table-layout: auto;
+}
+.demo[data-style="hybrid"] .operations-table .data-table th,
+.demo[data-style="hybrid"] .schedule-table .data-table th {
+  position: static;
+  background: color-mix(in srgb, var(--color-text) 2.5%, var(--color-card));
+}
+/* Align ScheduleTable row header cells with body typography instead of column header chrome. */
+.demo[data-style="hybrid"] .schedule-table .data-table tbody th,
+.demo[data-style="hybrid"] .schedule-table .data-table tfoot th {
+  position: static;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--fs-table);
+  color: inherit;
+}
+
+/* Bring nested/accordion band rows and child entry rows onto the calm hybrid
+   palette (soft tints and hairline guides instead of heavy border-strong rails
+   and darker --color-surface fills inside --color-card containers). */
+.demo[data-style="hybrid"] .finance-table-panel .data-table .band-row td {
+  background-color: transparent;
+  font-weight: 500;
+}
+.demo[data-style="hybrid"]
+  .finance-table-panel
+  .data-table
+  .band-row:has([aria-expanded="true"])
+  td {
+  background-color: color-mix(in srgb, var(--color-text) 3.5%, transparent);
+}
+.demo[data-style="hybrid"] .finance-table-panel .data-table .entry-row td {
+  background-color: color-mix(in srgb, var(--color-text) 1.75%, transparent);
+  font-size: var(--fs-table);
+  font-weight: 400;
+}
+.demo[data-style="hybrid"] .finance-table-panel .data-table .band-row:hover td,
+.demo[data-style="hybrid"] .finance-table-panel .data-table .band-row:focus-within td,
+.demo[data-style="hybrid"] .finance-table-panel .data-table .entry-row:hover td,
+.demo[data-style="hybrid"] .finance-table-panel .data-table .entry-row:focus-within td {
+  background-color: color-mix(in srgb, var(--color-text) 4.5%, transparent);
+}
+.demo[data-style="hybrid"]
+  .finance-table-panel
+  .data-table
+  .entry-row
+  > td:first-child:not([colspan]) {
+  background-image: linear-gradient(var(--color-border), var(--color-border));
+}
+.demo[data-style="hybrid"] .finance-table-panel .data-table .entry-row:has(+ .band-row) td {
+  border-bottom-color: var(--color-border);
+}
+
+/* Vertically center corner chevrons on linked hero/KPI cards on fine pointers. */
+@media (pointer: fine) {
+  .demo[data-style="hybrid"] .corner-cue {
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+/* Phone table toolbar: stack the search field full-width above action buttons so
+   placeholders like "Filter rows…" never truncate on 390px screens. */
+@media (max-width: 639px) {
+  .demo[data-style="hybrid"]
+    .finance-table-panel
+    > div
+    > div:first-child:not(:has(> .data-table)):has(input[type="search"]),
+  .demo[data-style="hybrid"]
+    .finance-table-panel
+    > div
+    > div:first-child:not(:has(> .data-table)):has(input[placeholder*="Filter" i]) {
+    flex-wrap: wrap;
+  }
+  .demo[data-style="hybrid"] .finance-table-panel input[type="search"],
+  .demo[data-style="hybrid"] .finance-table-panel input[placeholder*="Filter" i] {
+    min-width: 100%;
+  }
+}
+
+/* Raise contrast of miniature wireframe preview bars inside Appearance density cards. */
+.demo[data-style="hybrid"] [data-testid="preview-screen"].bg-elevated > span:not(:first-child) {
+  background: color-mix(in srgb, var(--color-muted) 55%, transparent) !important;
+}
+
+/* Keep mobile sheet actions sticky above the software keyboard using dvh /
+   live visualViewport height and safe-area bottom inset. */
+@media (max-width: 47.99rem) {
+  .demo[data-style="hybrid"] .sheet-content {
+    max-height: min(90dvh, calc(var(--app-height, 100dvh) * 0.9));
+  }
+  .demo[data-style="hybrid"] .sheet-content form > div:last-child:has(button[type="submit"]) {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    background: var(--color-surface);
+    padding-top: 0.75rem;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+/* Enlarge touch hit targets on coarse pointers without inflating desktop density. */
+@media (pointer: coarse) {
+  .demo[data-style="hybrid"] .touch-coarse,
+  .demo[data-style="hybrid"] button[aria-label="Lock zoom"],
+  .demo[data-style="hybrid"] button[aria-label="Export CSV"],
+  .demo[data-style="hybrid"] button[aria-label="Revoke"] {
+    min-height: 2.25rem;
+    min-width: 2.25rem;
+  }
+  .demo[data-style="hybrid"] .auth-card button:not([type="submit"]),
+  .demo[data-style="hybrid"] .corner-cue,
+  .demo[data-style="hybrid"] a.see-all-link,
+  .demo[data-style="hybrid"] button.see-all-link {
+    min-height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+</style>
+</head>
+<body>
+<main class="g-page">
+<header class="g-header">
+<h1>ralvarez styles and themes hub</h1>
+<p>Static contact sheet generated from <code>catalog/styles.json</code> (updated 2026-12-29).</p>
+<p>Code lives in <code>@ralvarez-ts/tokens</code>, <code>@ralvarez-ts/ui</code> and <code>dev.ralva:compose</code>; this page is the catalogue preview.</p>
+<nav class="g-topnav">
+<a href="#styles">Styles</a><a href="#palettes">Palettes</a><a href="#dev-themes">ralvarez.dev themes</a>
+<a href="#brand">Brand assets</a><a href="#apps">Apps</a>
+</nav>
+</header>
+
+<section class="g-section" id="styles">
+<h2>Style layers</h2>
+<p class="g-lede">Each preview is rendered with the live token CSS in dark and light. <code>data-style</code> switches the layer.</p>
+
+<div class="g-grid"><article class="g-panel" data-style-id="default"><h3>default</h3><p class="g-meta"><span class="g-tag">shipped</span> Neutral teal, 6px card radius, dense 11-12px labels, dark first<br><code>libraries/ralvarez-ts/tokens/src/tokens.css</code></p><div class="g-previews"><div class="g-preview"><p class="g-preview-label">dark</p><div class="demo" data-theme="dark"><div class="g-row g-between"><span class="g-title">Ralva</span><span class="g-chip">Active</span></div><div class="g-card"><div class="g-title">Card title</div><div class="g-muted">Secondary text and labels</div><div class="g-bar"></div><div class="g-row" style="margin-top:10px"><button class="g-btn">Primary</button><button class="g-btn g-btn-ghost">Ghost</button><button class="g-btn g-btn-focus">Focus</button><input class="g-input" value="Field" readonly></div></div><div class="g-row"><span class="g-status g-ok">OK</span><span class="g-status g-warn">Warn</span><span class="g-status g-danger">Danger</span></div></div></div><div class="g-preview"><p class="g-preview-label">light</p><div class="demo" data-theme="light"><div class="g-row g-between"><span class="g-title">Ralva</span><span class="g-chip">Active</span></div><div class="g-card"><div class="g-title">Card title</div><div class="g-muted">Secondary text and labels</div><div class="g-bar"></div><div class="g-row" style="margin-top:10px"><button class="g-btn">Primary</button><button class="g-btn g-btn-ghost">Ghost</button><button class="g-btn g-btn-focus">Focus</button><input class="g-input" value="Field" readonly></div></div><div class="g-row"><span class="g-status g-ok">OK</span><span class="g-status g-warn">Warn</span><span class="g-status g-danger">Danger</span></div></div></div></div></article><article class="g-panel" data-style-id="soft"><h3>soft</h3><p class="g-meta"><span class="g-tag">shipped</span> Rounder 8/10/16 radii, pill chips, sans figures, 15px body, labels &gt;= 12px<br><code>libraries/ralvarez-ts/tokens/src/soft.css</code></p><div class="g-previews"><div class="g-preview"><p class="g-preview-label">dark</p><div class="demo" data-style="soft" data-theme="dark"><div class="g-row g-between"><span class="g-title">Ralva</span><span class="g-chip">Active</span></div><div class="g-card"><div class="g-title">Card title</div><div class="g-muted">Secondary text and labels</div><div class="g-bar"></div><div class="g-row" style="margin-top:10px"><button class="g-btn">Primary</button><button class="g-btn g-btn-ghost">Ghost</button><button class="g-btn g-btn-focus">Focus</button><input class="g-input" value="Field" readonly></div></div><div class="g-row"><span class="g-status g-ok">OK</span><span class="g-status g-warn">Warn</span><span class="g-status g-danger">Danger</span></div></div></div><div class="g-preview"><p class="g-preview-label">light</p><div class="demo" data-style="soft" data-theme="light"><div class="g-row g-between"><span class="g-title">Ralva</span><span class="g-chip">Active</span></div><div class="g-card"><div class="g-title">Card title</div><div class="g-muted">Secondary text and labels</div><div class="g-bar"></div><div class="g-row" style="margin-top:10px"><button class="g-btn">Primary</button><button class="g-btn g-btn-ghost">Ghost</button><button class="g-btn g-btn-focus">Focus</button><input class="g-input" value="Field" readonly></div></div><div class="g-row"><span class="g-status g-ok">OK</span><span class="g-status g-warn">Warn</span><span class="g-status g-danger">Danger</span></div></div></div></div></article><article class="g-panel" data-style-id="sharp"><h3>sharp</h3><p class="g-meta"><span class="g-tag">shipped</span> Square, flat, hairline; ink primary and focus ring; 15px body<br><code>libraries/ralvarez-ts/tokens/src/sharp.css</code></p><div class="g-previews"><div class="g-preview"><p class="g-preview-label">dark</p><div class="demo" data-style="sharp" data-theme="dark"><div class="g-row g-between"><span class="g-title">Ralva</span><span class="g-chip">Active</span></div><div class="g-card"><div class="g-title">Card title</div><div class="g-muted">Secondary text and labels</div><div class="g-bar"></div><div class="g-row" style="margin-top:10px"><button class="g-btn">Primary</button><button class="g-btn g-btn-ghost">Ghost</button><button class="g-btn g-btn-focus">Focus</button><input class="g-input" value="Field" readonly></div></div><div class="g-row"><span class="g-status g-ok">OK</span><span class="g-status g-warn">Warn</span><span class="g-status g-danger">Danger</span></div></div></div><div class="g-preview"><p class="g-preview-label">light</p><div class="demo" data-style="sharp" data-theme="light"><div class="g-row g-between"><span class="g-title">Ralva</span><span class="g-chip">Active</span></div><div class="g-card"><div class="g-title">Card title</div><div class="g-muted">Secondary text and labels</div><div class="g-bar"></div><div class="g-row" style="margin-top:10px"><button class="g-btn">Primary</button><button class="g-btn g-btn-ghost">Ghost</button><button class="g-btn g-btn-focus">Focus</button><input class="g-input" value="Field" readonly></div></div><div class="g-row"><span class="g-status g-ok">OK</span><span class="g-status g-warn">Warn</span><span class="g-status g-danger">Danger</span></div></div></div></div></article><article class="g-panel" data-style-id="hybrid"><h3>hybrid</h3><p class="g-meta"><span class="g-tag">app-local; proposed for package (tokens#94nxvq)</span> Soft Paper Console: 4/6/8 radii + 20px sheet, 36/30 controls, 44px coarse targets, ink focus, paper palette<br><code>projects/ralvarez-apps/ralvafi/web/src/styles/hybrid.css</code></p><div class="g-previews"><div class="g-preview"><p class="g-preview-label">dark</p><div class="demo" data-style="hybrid" data-theme="dark"><div class="g-row g-between"><span class="g-title">Ralva</span><span class="g-chip">Active</span></div><div class="g-card"><div class="g-title">Card title</div><div class="g-muted">Secondary text and labels</div><div class="g-bar"></div><div class="g-row" style="margin-top:10px"><button class="g-btn">Primary</button><button class="g-btn g-btn-ghost">Ghost</button><button class="g-btn g-btn-focus">Focus</button><input class="g-input" value="Field" readonly></div></div><div class="g-row"><span class="g-status g-ok">OK</span><span class="g-status g-warn">Warn</span><span class="g-status g-danger">Danger</span></div></div></div><div class="g-preview"><p class="g-preview-label">light</p><div class="demo" data-style="hybrid" data-theme="light"><div class="g-row g-between"><span class="g-title">Ralva</span><span class="g-chip">Active</span></div><div class="g-card"><div class="g-title">Card title</div><div class="g-muted">Secondary text and labels</div><div class="g-bar"></div><div class="g-row" style="margin-top:10px"><button class="g-btn">Primary</button><button class="g-btn g-btn-ghost">Ghost</button><button class="g-btn g-btn-focus">Focus</button><input class="g-input" value="Field" readonly></div></div><div class="g-row"><span class="g-status g-ok">OK</span><span class="g-status g-warn">Warn</span><span class="g-status g-danger">Danger</span></div></div></div></div></article><article class="g-panel" data-style-id="landing"><h3>landing</h3><p class="g-meta"><span class="g-tag">shipped</span> Landing layout, spacing, specular and motion layer; layered after a style, not a data-style value<br><code>libraries/ralvarez-ts/tokens/src/landing.css</code></p><div class="demo" data-theme="dark"><div class="g-title">landing layer</div><p class="g-muted">--measure: 1200px; --space-4: 16px; --ease-spring: ...</p><div class="g-card"><div class="g-title">Sample card</div><div class="g-muted">Layer read by components on top of a style.</div><div class="g-bar"></div></div></div></article><article class="g-panel" data-style-id="roles"><h3>roles</h3><p class="g-meta"><span class="g-tag">shipped</span> Semantic aliases read by components<br><code>libraries/ralvarez-ts/tokens/src/roles.css</code></p><div class="demo" data-theme="dark"><div class="g-title">roles layer</div><p class="g-muted">--surface-page, --text-strong, --action-fill, --radius-panel ...</p><div class="g-card"><div class="g-title">Sample card</div><div class="g-muted">Layer read by components on top of a style.</div><div class="g-bar"></div></div></div></article><article class="g-panel" data-style-id="touch"><h3>touch</h3><p class="g-meta"><span class="g-tag">shipped for Android</span> Compose Touch* components, typography/dimens/motion, reduced motion and large-font helpers<br><code>libraries/ralvarez-kt/compose</code></p><p class="g-notes">Android Compose theme: TouchTypography, TouchDimens, TouchMotion, Touch* components, reduced motion and large-font helpers.</p></article><article class="g-panel" data-style-id="calm"><h3>calm</h3><p class="g-meta"><span class="g-tag">historical</span> Console baseline renamed and folded away; not shipped as a layer<br><code>projects/ralvarez-apps/ralvapass/docs/designs/2026-11-03-clean-style-for-the-console.md</code></p></article><article class="g-panel" data-style-id="today"><h3>today</h3><p class="g-meta"><span class="g-tag">historical</span> calm + ui-admin console layer + console tokens; mockup baseline<br><code>projects/ralvarez-apps/ralvapass/docs/designs/2026-11-03-clean-style-for-the-console.md</code></p></article><article class="g-panel" data-style-id="clean"><h3>clean</h3><p class="g-meta"><span class="g-tag">historical</span> Square proposal that became sharp<br><code>projects/ralvarez-apps/ralvapass/docs/designs/2026-11-03-clean-style-for-the-console.md</code></p></article></div>
+</section>
+
+<section class="g-section" id="palettes">
+<h2>Palettes</h2>
+<p class="g-lede">Representative swatches from the catalogue; app palettes layer on the package tokens.</p>
+<div class="g-grid"><article class="g-panel" data-palette-id="package-neutral"><h3>Package neutral</h3><p class="g-meta"><span class="g-tag">shipped</span> Cyan/teal accent on a neutral ladder<br><code>libraries/ralvarez-ts/tokens/src/tokens.css</code></p><p class="g-preview-label">dark</p><div class="g-swatches"><span class="g-swatch"><i style="background:#0b0c0d"></i>bg #0b0c0d</span><span class="g-swatch"><i style="background:#0090ab"></i>accent #0090ab</span><span class="g-swatch"><i style="background:#27b5d0"></i>accent-text #27b5d0</span></div><p class="g-preview-label">light</p><div class="g-swatches"><span class="g-swatch"><i style="background:#f1f2f3"></i>bg #f1f2f3</span><span class="g-swatch"><i style="background:#007085"></i>accent #007085</span></div></article><article class="g-panel" data-palette-id="ink-and-paper"><h3>Ink &amp; Paper</h3><p class="g-meta"><span class="g-tag">app-local; paper palette promotion in tokens#94nxvq</span> Warm paper, ink action, teal data, money green/red/amber<br><code>projects/ralvarez-apps/ralvafi/web/src/styles/finance-tokens.css</code></p><p class="g-preview-label">dark</p><div class="g-swatches"><span class="g-swatch"><i style="background:#131311"></i>bg #131311</span><span class="g-swatch"><i style="background:#efebe0"></i>text #efebe0</span><span class="g-swatch"><i style="background:#3cc4de"></i>brand-mark #3cc4de</span></div><p class="g-preview-label">light</p><div class="g-swatches"><span class="g-swatch"><i style="background:#f3efe6"></i>bg #f3efe6</span><span class="g-swatch"><i style="background:#16150f"></i>text #16150f</span><span class="g-swatch"><i style="background:#00758c"></i>brand-mark #00758c</span></div></article><article class="g-panel" data-palette-id="magnesio"><h3>Magnesio</h3><p class="g-meta"><span class="g-tag">app</span> Olive/near-black with acid-lime accent; muscle-group hues<br><code>projects/ralvarez-apps/ralvagym/site/src/styles/tokens.css</code></p><p class="g-preview-label">dark</p><div class="g-swatches"><span class="g-swatch"><i style="background:#0d0f0b"></i>bg #0d0f0b</span><span class="g-swatch"><i style="background:#c5f03a"></i>accent-text #c5f03a</span></div><p class="g-preview-label">light</p><div class="g-swatches"><span class="g-swatch"><i style="background:#f6f7f0"></i>bg #f6f7f0</span><span class="g-swatch"><i style="background:#507200"></i>accent-text #507200</span></div></article><article class="g-panel" data-palette-id="mono-ink"><h3>Mono ink</h3><p class="g-meta"><span class="g-tag">app</span> Monochrome ink on paper, colour only for status<br><code>projects/ralvarez-apps/ralvapass/site/src/styles/tokens.css</code></p><p class="g-preview-label">dark</p><div class="g-swatches"><span class="g-swatch"><i style="background:#0b0b0b"></i>bg #0b0b0b</span><span class="g-swatch"><i style="background:#ededed"></i>text #ededed</span><span class="g-swatch"><i style="background:#707070"></i>accent-solid #707070</span></div><p class="g-preview-label">light</p><div class="g-swatches"><span class="g-swatch"><i style="background:#f3f3f3"></i>bg #f3f3f3</span><span class="g-swatch"><i style="background:#161616"></i>text #161616</span><span class="g-swatch"><i style="background:#4a4a4a"></i>accent-solid #4a4a4a</span></div></article><article class="g-panel" data-palette-id="sharp-ink"><h3>Sharp ink</h3><p class="g-meta"><span class="g-tag">app</span> Zinc surfaces, ink primary, colour only for status<br><code>projects/ralvarez-apps/ralvasend/web/src/theme/tokens/palette.css</code></p><p class="g-preview-label">dark</p><div class="g-swatches"><span class="g-swatch"><i style="background:#09090b"></i>bg #09090b</span><span class="g-swatch"><i style="background:#fafafa"></i>text #fafafa</span></div><p class="g-preview-label">light</p><div class="g-swatches"><span class="g-swatch"><i style="background:#fafafa"></i>bg #fafafa</span><span class="g-swatch"><i style="background:#09090b"></i>text #09090b</span></div></article><article class="g-panel" data-palette-id="stategrid"><h3>Stategrid</h3><p class="g-meta"><span class="g-tag">app</span> Deep pine ink with emerald signal; warm paper light<br><code>projects/ralvarez-apps/ralvabacklog/site/src/styles/tokens.css</code></p><p class="g-preview-label">dark</p><div class="g-swatches"><span class="g-swatch"><i style="background:#080d0b"></i>bg #080d0b</span><span class="g-swatch"><i style="background:#34d399"></i>accent #34d399</span></div><p class="g-preview-label">light</p><div class="g-swatches"><span class="g-swatch"><i style="background:#f7f5ef"></i>bg #f7f5ef</span><span class="g-swatch"><i style="background:#047857"></i>accent #047857</span></div></article><article class="g-panel" data-palette-id="teal-and-sand"><h3>Teal &amp; Sand</h3><p class="g-meta"><span class="g-tag">app</span> Warm sand paper, deep teal, coral --human accent<br><code>projects/ralvarez-ai/ralvaskills/site/src/styles/tokens.css</code></p><p class="g-preview-label">dark</p><div class="g-swatches"><span class="g-swatch"><i style="background:#0d1514"></i>bg #0d1514</span><span class="g-swatch"><i style="background:#4fd1c0"></i>accent-text #4fd1c0</span></div><p class="g-preview-label">light</p><div class="g-swatches"><span class="g-swatch"><i style="background:#f6f1e7"></i>bg #f6f1e7</span><span class="g-swatch"><i style="background:#0b6e6a"></i>accent-text #0b6e6a</span><span class="g-swatch"><i style="background:#a83e16"></i>human #a83e16</span></div></article><article class="g-panel" data-palette-id="cobalto"><h3>Cobalto</h3><p class="g-meta"><span class="g-tag">superseded</span> Superseded by Magnesio<br><code>projects/ralvarez-apps/ralvagym/docs/adr/0002-cobalto-palette-for-the-app-and-the-landing.md</code></p><p class="g-notes">No representative swatches in the catalogue; see source.</p></article><article class="g-panel" data-palette-id="ember"><h3>Ember</h3><p class="g-meta"><span class="g-tag">superseded</span> Superseded by Teal &amp; Sand<br><code>projects/ralvarez-ai/ralvaskills/site/src/styles/tokens.css</code></p><p class="g-notes">No representative swatches in the catalogue; see source.</p></article></div>
+</section>
+
+<section class="g-section" id="dev-themes">
+<h2>ralvarez.dev themes</h2>
+<p class="g-lede">Ten themes under <code>data-theme</code> (7 editor + 3 cinematic), plus <code>data-font</code> pairings: dm, ibm, inter, mono, outfit, space.</p>
+<div class="g-grid"><article class="g-panel" data-theme-id="tokyo-night"><h3>tokyo-night</h3><p class="g-meta"><code>tokyo-night</code></p><div style="background:#07080f;color:#c0caf5;border:1px solid #7aa2f7;border-radius:6px;padding:12px"><div style="font-weight:600">Aa Heading</div><div style="font-size:12px;opacity:.8">Body text sample</div><div style="height:4px;background:#7aa2f7;margin:8px 0;border-radius:2px"></div><span style="font-size:11px;color:#bb9af7">accent / tokyo-night</span></div><div class="g-swatches"><span class="g-swatch"><i style="background:#7aa2f7"></i>accent</span><span class="g-swatch"><i style="background:#bb9af7"></i>accent-2</span><span class="g-swatch"><i style="background:#7dcfff"></i>accent-3</span><span class="g-swatch"><i style="background:#9ece6a"></i>success</span><span class="g-swatch"><i style="background:#e0af68"></i>warn</span><span class="g-swatch"><i style="background:#f7768e"></i>danger</span></div></article><article class="g-panel" data-theme-id="catppuccin-mocha"><h3>catppuccin-mocha</h3><p class="g-meta"><code>catppuccin-mocha</code></p><div style="background:#11111b;color:#cdd6f4;border:1px solid #89b4fa;border-radius:6px;padding:12px"><div style="font-weight:600">Aa Heading</div><div style="font-size:12px;opacity:.8">Body text sample</div><div style="height:4px;background:#89b4fa;margin:8px 0;border-radius:2px"></div><span style="font-size:11px;color:#cba6f7">accent / catppuccin-mocha</span></div><div class="g-swatches"><span class="g-swatch"><i style="background:#89b4fa"></i>accent</span><span class="g-swatch"><i style="background:#cba6f7"></i>accent-2</span><span class="g-swatch"><i style="background:#89dceb"></i>accent-3</span><span class="g-swatch"><i style="background:#a6e3a1"></i>success</span><span class="g-swatch"><i style="background:#f9e2af"></i>warn</span><span class="g-swatch"><i style="background:#f38ba8"></i>danger</span></div></article><article class="g-panel" data-theme-id="nord"><h3>nord</h3><p class="g-meta"><code>nord</code></p><div style="background:#191d24;color:#eceff4;border:1px solid #81a1c1;border-radius:6px;padding:12px"><div style="font-weight:600">Aa Heading</div><div style="font-size:12px;opacity:.8">Body text sample</div><div style="height:4px;background:#81a1c1;margin:8px 0;border-radius:2px"></div><span style="font-size:11px;color:#88c0d0">accent / nord</span></div><div class="g-swatches"><span class="g-swatch"><i style="background:#81a1c1"></i>accent</span><span class="g-swatch"><i style="background:#88c0d0"></i>accent-2</span><span class="g-swatch"><i style="background:#8fbcbb"></i>accent-3</span><span class="g-swatch"><i style="background:#a3be8c"></i>success</span><span class="g-swatch"><i style="background:#ebcb8b"></i>warn</span><span class="g-swatch"><i style="background:#e88a94"></i>danger</span></div></article><article class="g-panel" data-theme-id="dracula"><h3>dracula</h3><p class="g-meta"><code>dracula</code></p><div style="background:#0d0f18;color:#f8f8f2;border:1px solid #bd93f9;border-radius:6px;padding:12px"><div style="font-weight:600">Aa Heading</div><div style="font-size:12px;opacity:.8">Body text sample</div><div style="height:4px;background:#bd93f9;margin:8px 0;border-radius:2px"></div><span style="font-size:11px;color:#ff79c6">accent / dracula</span></div><div class="g-swatches"><span class="g-swatch"><i style="background:#bd93f9"></i>accent</span><span class="g-swatch"><i style="background:#ff79c6"></i>accent-2</span><span class="g-swatch"><i style="background:#8be9fd"></i>accent-3</span><span class="g-swatch"><i style="background:#50fa7b"></i>success</span><span class="g-swatch"><i style="background:#f1fa8c"></i>warn</span><span class="g-swatch"><i style="background:#ff5555"></i>danger</span></div></article><article class="g-panel" data-theme-id="gruvbox-dark"><h3>gruvbox-dark</h3><p class="g-meta"><code>gruvbox-dark</code></p><div style="background:#1d2021;color:#ebdbb2;border:1px solid #83a598;border-radius:6px;padding:12px"><div style="font-weight:600">Aa Heading</div><div style="font-size:12px;opacity:.8">Body text sample</div><div style="height:4px;background:#83a598;margin:8px 0;border-radius:2px"></div><span style="font-size:11px;color:#d3869b">accent / gruvbox-dark</span></div><div class="g-swatches"><span class="g-swatch"><i style="background:#83a598"></i>accent</span><span class="g-swatch"><i style="background:#d3869b"></i>accent-2</span><span class="g-swatch"><i style="background:#8ec07c"></i>accent-3</span><span class="g-swatch"><i style="background:#b8bb26"></i>success</span><span class="g-swatch"><i style="background:#fabd2f"></i>warn</span><span class="g-swatch"><i style="background:#fc6a55"></i>danger</span></div></article><article class="g-panel" data-theme-id="monochrome"><h3>monochrome</h3><p class="g-meta"><code>monochrome</code></p><div style="background:#020204;color:#e8e8f0;border:1px solid #ffffff;border-radius:6px;padding:12px"><div style="font-weight:600">Aa Heading</div><div style="font-size:12px;opacity:.8">Body text sample</div><div style="height:4px;background:#ffffff;margin:8px 0;border-radius:2px"></div><span style="font-size:11px;color:#aaaacc">accent / monochrome</span></div><div class="g-swatches"><span class="g-swatch"><i style="background:#ffffff"></i>accent</span><span class="g-swatch"><i style="background:#aaaacc"></i>accent-2</span><span class="g-swatch"><i style="background:#7dcfff"></i>accent-3</span><span class="g-swatch"><i style="background:#9ece6a"></i>success</span><span class="g-swatch"><i style="background:#e0af68"></i>warn</span><span class="g-swatch"><i style="background:#f7768e"></i>danger</span></div></article><article class="g-panel" data-theme-id="everforest-dark"><h3>everforest-dark</h3><p class="g-meta"><code>everforest-dark</code></p><div style="background:#1b1e1c;color:#d3c6aa;border:1px solid #7fbbb3;border-radius:6px;padding:12px"><div style="font-weight:600">Aa Heading</div><div style="font-size:12px;opacity:.8">Body text sample</div><div style="height:4px;background:#7fbbb3;margin:8px 0;border-radius:2px"></div><span style="font-size:11px;color:#d699b6">accent / everforest-dark</span></div><div class="g-swatches"><span class="g-swatch"><i style="background:#7fbbb3"></i>accent</span><span class="g-swatch"><i style="background:#d699b6"></i>accent-2</span><span class="g-swatch"><i style="background:#83c092"></i>accent-3</span><span class="g-swatch"><i style="background:#a7c080"></i>success</span><span class="g-swatch"><i style="background:#dbbc7f"></i>warn</span><span class="g-swatch"><i style="background:#e67e80"></i>danger</span></div></article><article class="g-panel" data-theme-id="blade-runner"><h3>blade-runner</h3><p class="g-meta"><code>blade-runner</code></p><div style="background:#0a0d16;color:#e9e3d5;border:1px solid #ff9b3d;border-radius:6px;padding:12px"><div style="font-weight:600">Aa Heading</div><div style="font-size:12px;opacity:.8">Body text sample</div><div style="height:4px;background:#ff9b3d;margin:8px 0;border-radius:2px"></div><span style="font-size:11px;color:#2ee6c8">accent / blade-runner</span></div><div class="g-swatches"><span class="g-swatch"><i style="background:#ff9b3d"></i>accent</span><span class="g-swatch"><i style="background:#2ee6c8"></i>accent-2</span><span class="g-swatch"><i style="background:#ff5e8a"></i>accent-3</span><span class="g-swatch"><i style="background:#7ed957"></i>success</span><span class="g-swatch"><i style="background:#ffd166"></i>warn</span><span class="g-swatch"><i style="background:#ff4d4d"></i>danger</span></div></article><article class="g-panel" data-theme-id="synthwave"><h3>synthwave</h3><p class="g-meta"><code>synthwave</code></p><div style="background:#120b26;color:#f0e6ff;border:1px solid #ff4d9d;border-radius:6px;padding:12px"><div style="font-weight:600">Aa Heading</div><div style="font-size:12px;opacity:.8">Body text sample</div><div style="height:4px;background:#ff4d9d;margin:8px 0;border-radius:2px"></div><span style="font-size:11px;color:#2ee5ff">accent / synthwave</span></div><div class="g-swatches"><span class="g-swatch"><i style="background:#ff4d9d"></i>accent</span><span class="g-swatch"><i style="background:#2ee5ff"></i>accent-2</span><span class="g-swatch"><i style="background:#ffe14d"></i>accent-3</span><span class="g-swatch"><i style="background:#3ef0a0"></i>success</span><span class="g-swatch"><i style="background:#ffb03a"></i>warn</span><span class="g-swatch"><i style="background:#ff4d6d"></i>danger</span></div></article><article class="g-panel" data-theme-id="cyberpunk-2077"><h3>cyberpunk-2077</h3><p class="g-meta"><code>cyberpunk-2077</code></p><div style="background:#05070a;color:#e6f0f5;border:1px solid #fcee0a;border-radius:6px;padding:12px"><div style="font-weight:600">Aa Heading</div><div style="font-size:12px;opacity:.8">Body text sample</div><div style="height:4px;background:#fcee0a;margin:8px 0;border-radius:2px"></div><span style="font-size:11px;color:#ff2a6d">accent / cyberpunk-2077</span></div><div class="g-swatches"><span class="g-swatch"><i style="background:#fcee0a"></i>accent</span><span class="g-swatch"><i style="background:#ff2a6d"></i>accent-2</span><span class="g-swatch"><i style="background:#00f0ff"></i>accent-3</span><span class="g-swatch"><i style="background:#38e07b"></i>success</span><span class="g-swatch"><i style="background:#ffa724"></i>warn</span><span class="g-swatch"><i style="background:#ff3b30"></i>danger</span></div></article></div>
+</section>
+
+<section class="g-section" id="brand">
+<h2>Brand assets</h2>
+<p class="g-lede">Org symbols across the three logo accents and rose avatars; org accents are for generated assets, not app UI tokens.</p>
+<div class="g-swatches" style="margin-bottom:12px"><span class="g-swatch"><i style="background:#FF7A9A"></i>rose #FF7A9A</span><span class="g-swatch"><i style="background:#9CBBFF"></i>sky #9CBBFF</span><span class="g-swatch"><i style="background:#C4D6FF"></i>sky-lighter #C4D6FF</span></div><div class="g-orgs"><div class="g-org"><code>ralvarez-ai</code>['<img src="../ralvarez-ai/rose/symbol/symbol.svg" width="40" height="40" alt="ralvarez-ai rose symbol">', '<img src="../ralvarez-ai/sky/symbol/symbol.svg" width="40" height="40" alt="ralvarez-ai sky symbol">', '<img src="../ralvarez-ai/sky-lighter/symbol/symbol.svg" width="40" height="40" alt="ralvarez-ai sky-lighter symbol">']<span style="flex:1"></span>['<img src="../ralvarez-ai/rose/avatar/avatar-light.svg" width="32" height="32" alt="ralvarez-ai light avatar">', '<img src="../ralvarez-ai/rose/avatar/avatar-dark.svg" width="32" height="32" alt="ralvarez-ai dark avatar">']</div><div class="g-org"><code>ralvarez-apis</code>['<img src="../ralvarez-apis/rose/symbol/symbol.svg" width="40" height="40" alt="ralvarez-apis rose symbol">', '<img src="../ralvarez-apis/sky/symbol/symbol.svg" width="40" height="40" alt="ralvarez-apis sky symbol">', '<img src="../ralvarez-apis/sky-lighter/symbol/symbol.svg" width="40" height="40" alt="ralvarez-apis sky-lighter symbol">']<span style="flex:1"></span>['<img src="../ralvarez-apis/rose/avatar/avatar-light.svg" width="32" height="32" alt="ralvarez-apis light avatar">', '<img src="../ralvarez-apis/rose/avatar/avatar-dark.svg" width="32" height="32" alt="ralvarez-apis dark avatar">']</div><div class="g-org"><code>ralvarez-apps</code>['<img src="../ralvarez-apps/rose/symbol/symbol.svg" width="40" height="40" alt="ralvarez-apps rose symbol">', '<img src="../ralvarez-apps/sky/symbol/symbol.svg" width="40" height="40" alt="ralvarez-apps sky symbol">', '<img src="../ralvarez-apps/sky-lighter/symbol/symbol.svg" width="40" height="40" alt="ralvarez-apps sky-lighter symbol">']<span style="flex:1"></span>['<img src="../ralvarez-apps/rose/avatar/avatar-light.svg" width="32" height="32" alt="ralvarez-apps light avatar">', '<img src="../ralvarez-apps/rose/avatar/avatar-dark.svg" width="32" height="32" alt="ralvarez-apps dark avatar">']</div><div class="g-org"><code>ralvarez-dev</code>['<img src="../ralvarez-dev/rose/symbol/symbol.svg" width="40" height="40" alt="ralvarez-dev rose symbol">', '<img src="../ralvarez-dev/sky/symbol/symbol.svg" width="40" height="40" alt="ralvarez-dev sky symbol">', '<img src="../ralvarez-dev/sky-lighter/symbol/symbol.svg" width="40" height="40" alt="ralvarez-dev sky-lighter symbol">']<span style="flex:1"></span>['<img src="../ralvarez-dev/rose/avatar/avatar-light.svg" width="32" height="32" alt="ralvarez-dev light avatar">', '<img src="../ralvarez-dev/rose/avatar/avatar-dark.svg" width="32" height="32" alt="ralvarez-dev dark avatar">']</div><div class="g-org"><code>ralvarez-edu</code>['<img src="../ralvarez-edu/rose/symbol/symbol.svg" width="40" height="40" alt="ralvarez-edu rose symbol">', '<img src="../ralvarez-edu/sky/symbol/symbol.svg" width="40" height="40" alt="ralvarez-edu sky symbol">', '<img src="../ralvarez-edu/sky-lighter/symbol/symbol.svg" width="40" height="40" alt="ralvarez-edu sky-lighter symbol">']<span style="flex:1"></span>['<img src="../ralvarez-edu/rose/avatar/avatar-light.svg" width="32" height="32" alt="ralvarez-edu light avatar">', '<img src="../ralvarez-edu/rose/avatar/avatar-dark.svg" width="32" height="32" alt="ralvarez-edu dark avatar">']</div><div class="g-org"><code>ralvarez-go</code>['<img src="../ralvarez-go/rose/symbol/symbol.svg" width="40" height="40" alt="ralvarez-go rose symbol">', '<img src="../ralvarez-go/sky/symbol/symbol.svg" width="40" height="40" alt="ralvarez-go sky symbol">', '<img src="../ralvarez-go/sky-lighter/symbol/symbol.svg" width="40" height="40" alt="ralvarez-go sky-lighter symbol">']<span style="flex:1"></span>['<img src="../ralvarez-go/rose/avatar/avatar-light.svg" width="32" height="32" alt="ralvarez-go light avatar">', '<img src="../ralvarez-go/rose/avatar/avatar-dark.svg" width="32" height="32" alt="ralvarez-go dark avatar">']</div><div class="g-org"><code>ralvarez-infra</code>['<img src="../ralvarez-infra/rose/symbol/symbol.svg" width="40" height="40" alt="ralvarez-infra rose symbol">', '<img src="../ralvarez-infra/sky/symbol/symbol.svg" width="40" height="40" alt="ralvarez-infra sky symbol">', '<img src="../ralvarez-infra/sky-lighter/symbol/symbol.svg" width="40" height="40" alt="ralvarez-infra sky-lighter symbol">']<span style="flex:1"></span>['<img src="../ralvarez-infra/rose/avatar/avatar-light.svg" width="32" height="32" alt="ralvarez-infra light avatar">', '<img src="../ralvarez-infra/rose/avatar/avatar-dark.svg" width="32" height="32" alt="ralvarez-infra dark avatar">']</div><div class="g-org"><code>ralvarez-kt</code>['<img src="../ralvarez-kt/rose/symbol/symbol.svg" width="40" height="40" alt="ralvarez-kt rose symbol">', '<img src="../ralvarez-kt/sky/symbol/symbol.svg" width="40" height="40" alt="ralvarez-kt sky symbol">', '<img src="../ralvarez-kt/sky-lighter/symbol/symbol.svg" width="40" height="40" alt="ralvarez-kt sky-lighter symbol">']<span style="flex:1"></span>['<img src="../ralvarez-kt/rose/avatar/avatar-light.svg" width="32" height="32" alt="ralvarez-kt light avatar">', '<img src="../ralvarez-kt/rose/avatar/avatar-dark.svg" width="32" height="32" alt="ralvarez-kt dark avatar">']</div><div class="g-org"><code>ralvarez-studio</code>['<img src="../ralvarez-studio/rose/symbol/symbol.svg" width="40" height="40" alt="ralvarez-studio rose symbol">', '<img src="../ralvarez-studio/sky/symbol/symbol.svg" width="40" height="40" alt="ralvarez-studio sky symbol">', '<img src="../ralvarez-studio/sky-lighter/symbol/symbol.svg" width="40" height="40" alt="ralvarez-studio sky-lighter symbol">']<span style="flex:1"></span>['<img src="../ralvarez-studio/rose/avatar/avatar-light.svg" width="32" height="32" alt="ralvarez-studio light avatar">', '<img src="../ralvarez-studio/rose/avatar/avatar-dark.svg" width="32" height="32" alt="ralvarez-studio dark avatar">']</div><div class="g-org"><code>ralvarez-ts</code>['<img src="../ralvarez-ts/rose/symbol/symbol.svg" width="40" height="40" alt="ralvarez-ts rose symbol">', '<img src="../ralvarez-ts/sky/symbol/symbol.svg" width="40" height="40" alt="ralvarez-ts sky symbol">', '<img src="../ralvarez-ts/sky-lighter/symbol/symbol.svg" width="40" height="40" alt="ralvarez-ts sky-lighter symbol">']<span style="flex:1"></span>['<img src="../ralvarez-ts/rose/avatar/avatar-light.svg" width="32" height="32" alt="ralvarez-ts light avatar">', '<img src="../ralvarez-ts/rose/avatar/avatar-dark.svg" width="32" height="32" alt="ralvarez-ts dark avatar">']</div></div>
+</section>
+
+<section class="g-section" id="apps">
+<h2>Apps and drift</h2>
+<p class="g-lede">Current surface/style/palette map from the catalogue.</p>
+<table class="g-table"><thead><tr><th>App</th><th>Surfaces</th><th>Styles</th><th>Palette</th><th>Theme</th><th>Notes</th></tr></thead><tbody><tr><td><code>ralvabacklog</code></td><td>site</td><td>sharp, landing</td><td>stategrid</td><td>dark</td><td>site lang=en; shares landing token scaffold with identity</td></tr><tr><td><code>ralvarez.dev</code></td><td>site</td><td>own</td><td>own</td><td>monochrome</td><td>own 13-role token contract, 10 themes, 6 font pairings</td></tr><tr><td><code>ralvaledger</code></td><td>—</td><td>—</td><td>—</td><td>—</td><td>service only; brand/ has favicon and mark</td></tr><tr><td><code>ralvacommerce</code></td><td>—</td><td>—</td><td>—</td><td>—</td><td>service only; brand/ has 6 svgs</td></tr><tr><td><code>ralvapass</code></td><td>site, web</td><td>sharp, landing</td><td>mono-ink</td><td>dark</td><td>web uses ui-core, ui-admin, ui-auth, ui-charts, ui-data</td></tr><tr><td><code>ralvasend</code></td><td>site, web</td><td>sharp, landing</td><td>sharp-ink</td><td>unspecified</td><td>palette copied from site into web/src/theme</td></tr><tr><td><code>ralvafi</code></td><td>site, web, android</td><td>hybrid, landing, touch</td><td>ink-and-paper</td><td>dark</td><td>hybrid is app-local; site declares data-style=hybrid without sharp.css; Android uses dev.ralva:compose Ink &amp; Paper</td></tr><tr><td><code>ralvagym</code></td><td>site, web, android</td><td>sharp, landing, touch</td><td>magnesio</td><td>dark</td><td>site restores 4/3/2 radii on sharp; web private token sheet (cya9x0), lang=es; Android bridges Magnesio to dev.ralva:compose</td></tr><tr><td><code>ralvaskills</code></td><td>site</td><td>sharp, landing</td><td>teal-and-sand</td><td>unspecified</td><td>site restores 4/6 radii on sharp; terminal.css</td></tr><tr><td><code>identity</code></td><td>site</td><td>sharp, landing</td><td>sharp-ink</td><td>dark</td><td>site at go.ralva.dev/identity/v3</td></tr><tr><td><code>ralvadocket</code></td><td>site, web</td><td>sharp, landing, roles</td><td>sharp-ink</td><td>unspecified</td><td>site lang=es; web overrides --color-border-strong to #6a6f75 (3:1 gap); external theme-init.js pre-paint script</td></tr></tbody></table><h3 style="margin-top:24px">Known drift</h3><ul class="g-list"><li>hybrid layer is not in @ralvarez-ts/tokens (tokens#94nxvq)</li><li>paper palette is copied, not a tokens layer (tokens#94nxvq)</li><li>sharp dark --color-border-strong #5c6065 fails 3:1 on raised surfaces; ralvadocket overrides locally</li><li>ralvagym web uses a private token sheet instead of package CSS (cya9x0)</li><li>ralvarez.dev does not use @ralvarez-ts/tokens</li><li>landing sites restore radii after sharp (ralvagym 4/3/2, ralvaskills 4/6)</li><li>landing token scaffolds and font files are duplicated across sites</li><li>app brand marks live in app repos; org accents unused by app tokens</li><li>story galleries do not cover hybrid or the app palettes</li></ul>
+</section>
+
+<footer class="g-footer">
+Regenerate: <code>python3 scripts/build_gallery.py</code>. Check: <code>python3 scripts/check_catalog.py</code>.
+</footer>
+</main>
+</body>
+</html>

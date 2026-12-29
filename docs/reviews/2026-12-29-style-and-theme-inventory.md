@@ -93,4 +93,5 @@ path it came from. Paths are relative to `~/Dev/active`.
   (promote ralvafi candidates), `ralvagym#cya9x0` (web package CSS), `ralvagym#b2k94p`
   (control-border contrast gate), `ui#yt735d` (move theme-init to ui-core).
 - Catalogue drift check: `scripts/check_catalog.py` (shipped 2026-12-29).
-- Backlog: [gallery](../backlog/pending/34pdfk-add-a-style-and-theme-gallery-for-the-hub.md).
+- Gallery: `gallery/index.html`, generated from the catalogue by `scripts/build_gallery.py`
+  (shipped 2026-12-29).
